@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M업무위젯 다운로드</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .hero {
+      text-align: center;
+      padding: 28px 20px 24px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #93c5fd;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.5px; }
+    .sub { color: #94a3b8; font-size: 14px; line-height: 1.55; margin: 0; }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+      text-align: left;
+    }
+    .dl-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dl-title { font-size: 16px; font-weight: 800; margin: 0 0 4px; }
+    .dl-meta { font-size: 12.5px; color: #94a3b8; line-height: 1.5; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-pc { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; }
+    .btn-apk { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
+    .btn-ghost {
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      padding: 8px 12px;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 16px; }
+    .notes {
+      white-space: pre-wrap;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .feat {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+    .feat b { display: block; color: #f8fafc; margin-bottom: 3px; font-size: 13px; }
+    .guide { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 13px; line-height: 1.75; }
+    .footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 20px; }
+    .footer a { color: #93c5fd; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge" id="verBadge">📦 최신 버전 불러오는 중...</div>
+      <h1>🧩 M업무위젯</h1>
+      <p class="sub">
+        Windows 바탕화면 도킹 업무 위젯 · 스티커메모 · 캘린더(네이버 연동) · 화면캡처(GIF/MP4) · PDF 뷰어/편집 · 초고속 파일검색 · Wi-Fi 파일전송
+      </p>
+
+      <div class="dl-grid">
+        <div class="dl-card">
+          <div>
+            <div class="dl-title">💻 Windows PC 설치 / 업데이트</div>
+            <div class="dl-meta" id="pcMeta">Windows 10 / 11 (64비트) · Node.js 내장 단일 설치파일</div>
+          </div>
+          <a id="btnPcDl" class="btn btn-pc" href="https://github.com/ywyw8282/m-widget-updates/releases/latest">
+            ⬇ Windows 설치파일 다운로드
+          </a>
+        </div>
+
+        <div class="dl-card">
+          <div>
+            <div class="dl-title">📱 Android 모바일 앱 (.apk)</div>
+            <div class="dl-meta" id="apkMeta">PC와 같은 Wi-Fi에서 M메모장 · 파일전송 자동 연동</div>
+          </div>
+          <a id="btnApkDl" class="btn btn-apk" href="https://github.com/ywyw8282/m-widget-updates/releases/latest">
+            ⬇ Android APK 다운로드
+          </a>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="https://github.com/ywyw8282/m-widget-updates/releases" target="_blank" rel="noopener">
+          📋 전체 버전 기록 (GitHub Releases)
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>📝 최신 변경 사항</h2>
+      <p class="notes" id="releaseNotes">릴리스 정보를 불러오는 중...</p>
+    </section>
+
+    <section class="card">
+      <h2>✨ 주요 기능</h2>
+      <div class="features">
+        <div class="feat"><b>📝 스티커 메모</b>바탕화면 자석 정렬 · 이미지 첨부 · 30일 자동 백업</div>
+        <div class="feat"><b>📅 M캘린더</b>대한민국 공휴일 · 네이버 캘린더 양방향(CalDAV) 연동</div>
+        <div class="feat"><b>📸 화면 캡처</b>영역 · 전체화면 · GIF · 동영상(MP4) 녹화 · 단축키</div>
+        <div class="feat"><b>📖 PDF 뷰어/편집</b>멀티탭 · 페이지 편집 · 서명/도장 · 형광펜 · JPG 변환</div>
+        <div class="feat"><b>🔍 파일검색 · 폴더분할</b>NTFS MFT 초고속 검색 · 다중 분할 탐색기</div>
+        <div class="feat"><b>📡 Wi-Fi 파일전송</b>QR 코드로 모바일·PC 간 설치 없이 대용량 전송</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>💡 설치 및 업데이트 안내</h2>
+      <ol class="guide">
+        <li><b>신규 설치</b>: 다운로드한 <code>.exe</code> 파일을 실행해 <b>[설치]</b>를 누르면 바로 실행됩니다.</li>
+        <li><b>기존 PC 업데이트</b>: 새 설치 파일을 실행하면 기존 설치를 자동 감지해 <b>업데이트</b> 여부 확인 후, 열려 있던 위젯을 자동 종료 → 데이터 보존 업데이트 → 자동 재실행합니다.</li>
+        <li><b>Windows SmartScreen 안내가 뜰 경우</b>: <b>[추가 정보] → [실행]</b>을 눌러 진행하시면 됩니다.</li>
+      </ol>
+    </section>
+
+    <div class="footer">
+      Powered by GitHub Releases (무제한 무료 CDN) ·
+      <a href="https://github.com/ywyw8282/m-widget-updates/releases" target="_blank" rel="noopener">ywyw8282/m-widget-updates</a>
+    </div>
+  </div>
+
+  <script>
+    const REPO = 'ywyw8282/m-widget-updates';
+    function fmtMB(bytes) {
+      if (!bytes) return '';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    async function loadRelease() {
+      const badge = document.getElementById('verBadge');
+      const notesEl = document.getElementById('releaseNotes');
+      const pcMeta = document.getElementById('pcMeta');
+      const apkMeta = document.getElementById('apkMeta');
+      const btnPc = document.getElementById('btnPcDl');
+      const btnApk = document.getElementById('btnApkDl');
+
+      try {
+        const res = await fetch('https://api.github.com/repos/' + REPO + '/releases/latest', {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rel = await res.json();
+        const tag = rel.tag_name || rel.name || '최신';
+        const pubDate = rel.published_at ? new Date(rel.published_at).toLocaleDateString('ko-KR') : '';
+        badge.textContent = '🚀 최신 버전 ' + tag + (pubDate ? ' · ' + pubDate : '');
+        notesEl.textContent = (rel.body || '').trim() || '최신 안정 버전입니다.';
+
+        const assets = Array.isArray(rel.assets) ? rel.assets : [];
+        const exe = assets.find(a => /\.exe$/i.test(a.name));
+        const apk = assets.find(a => /\.apk$/i.test(a.name));
+
+        if (exe) {
+          btnPc.href = exe.browser_download_url;
+          btnPc.textContent = '⬇ Windows 설치파일 다운로드 (' + fmtMB(exe.size) + ')';
+          pcMeta.textContent = exe.name + ' · 누적 다운로드 ' + (exe.download_count || 0).toLocaleString('ko-KR') + '회';
+        }
+        if (apk) {
+          btnApk.href = apk.browser_download_url;
+          btnApk.textContent = '⬇ Android APK 다운로드 (' + fmtMB(apk.size) + ')';
+          apkMeta.textContent = apk.name + ' · 누적 다운로드 ' + (apk.download_count || 0).toLocaleString('ko-KR') + '회';
+        }
+      } catch (e) {
+        try {
+          const vRes = await fetch('./version.json?t=' + Date.now());
+          if (vRes.ok) {
+            const v = await vRes.json();
+            badge.textContent = '🚀 최신 버전 v' + (v.latestVersion || '2.0.0');
+            notesEl.textContent = v.releaseNotes || 'GitHub Releases에서 최신 설치 파일을 다운로드하세요.';
+            if (v.installerUrl) btnPc.href = v.installerUrl;
+            return;
+          }
+        } catch (_) {}
+        badge.textContent = '📦 M업무위젯 최신 릴리스';
+        notesEl.textContent = '아래 GitHub Releases 버튼을 눌러 최신 설치 파일을 다운로드하세요.';
+      }
+    }
+
+    loadRelease();
+  </script>
+</body>
+</html>
