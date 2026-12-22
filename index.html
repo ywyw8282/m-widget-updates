@@ -85,8 +85,8 @@
       border-radius: 12px;
     }
     .qr-svg {
-      width: 92px;
-      height: 92px;
+      width: 96px;
+      height: 96px;
       background: #fff;
       border-radius: 8px;
       padding: 4px;
@@ -136,7 +136,7 @@
 <body>
   <div class="wrap">
     <section class="hero">
-      <div class="badge" id="verBadge">📦 최신 버전 확인 중...</div>
+      <div class="badge" id="verBadge">🚀 최신 버전 v2.0.0</div>
       <h1>🧩 M업무위젯</h1>
       <p class="sub">
         Windows 바탕화면 도킹 업무 위젯 · 스티커메모 · 캘린더(네이버 연동) · 화면캡처(GIF/MP4) · PDF 뷰어/편집 · 초고속 파일검색 · Wi-Fi 파일전송
@@ -146,28 +146,28 @@
         <div class="dl-card">
           <div>
             <div class="dl-title">💻 Windows PC 설치 / 업데이트</div>
-            <div class="dl-meta" id="pcMeta">Windows 10 / 11 (64비트) · Node.js 내장 단일 설치파일</div>
+            <div class="dl-meta" id="pcMeta">Windows 10 / 11 (64비트) · Node.js 내장 단일 설치파일 (42.6 MB)</div>
           </div>
-          <a id="btnPcDl" class="btn btn-pc" href="http://sbt.co.kr/mwidget/dl/pc">
-            ⬇ Windows 설치파일 다운로드
+          <a id="btnPcDl" class="btn btn-pc" href="https://tinyurl.com/28nc5ftv">
+            ⬇ Windows 설치파일 다운로드 (42.6 MB)
           </a>
         </div>
 
         <div class="dl-card">
           <div>
             <div class="dl-title">📱 Android 모바일 앱 (.apk)</div>
-            <div class="dl-meta" id="apkMeta">PC와 같은 Wi-Fi에서 M메모장 · 파일전송 자동 연동</div>
+            <div class="dl-meta" id="apkMeta">PC와 같은 Wi-Fi에서 M메모장 · 파일전송 자동 연동 (5.3 MB)</div>
           </div>
           <div class="qr-box-wrap">
             <div id="apkQrBox" class="qr-svg"><span style="color:#64748b;font-size:11px;">QR</span></div>
             <div class="qr-caption">
               <b>📷 스마트폰 QR 다운로드</b>
               휴대폰 카메라로 QR 코드를 찍으면 Android 설치 파일이 바로 다운로드됩니다.
-              <div class="qr-url" id="apkQrUrlText">http://sbt.co.kr/mwidget/dl/apk</div>
+              <div class="qr-url" id="apkQrUrlText">https://tinyurl.com/2yhoxsba</div>
             </div>
           </div>
-          <a id="btnApkDl" class="btn btn-apk" href="http://sbt.co.kr/mwidget/dl/apk">
-            ⬇ Android APK 다운로드
+          <a id="btnApkDl" class="btn btn-apk" href="https://tinyurl.com/2yhoxsba">
+            ⬇ Android APK 다운로드 (5.3 MB)
           </a>
         </div>
       </div>
@@ -204,9 +204,8 @@
 
   <script src="./qr-lite.js"></script>
   <script>
-    const SHORT_PC_URL = 'http://sbt.co.kr/mwidget/dl/pc';
-    const SHORT_APK_URL = 'http://sbt.co.kr/mwidget/dl/apk';
-    const META_API_URL = 'http://sbt.co.kr/mwidget/api/release';
+    const FALLBACK_PC_SHORT = 'https://tinyurl.com/28nc5ftv';
+    const FALLBACK_APK_SHORT = 'https://tinyurl.com/2yhoxsba';
 
     function fmtMB(bytes) {
       if (!bytes) return '';
@@ -219,68 +218,44 @@
       if (txt) txt.textContent = url;
       if (box && window.QrLite && typeof window.QrLite.toSvg === 'function') {
         try {
-          box.innerHTML = window.QrLite.toSvg(url, { size: 84, margin: 2 });
+          box.innerHTML = window.QrLite.toSvg(url, { size: 88, margin: 2 });
         } catch (_) {}
       }
     }
 
-    function applyMeta(m) {
-      const badge = document.getElementById('verBadge');
-      const notesEl = document.getElementById('releaseNotes');
-      const pcMeta = document.getElementById('pcMeta');
-      const apkMeta = document.getElementById('apkMeta');
-      const btnPc = document.getElementById('btnPcDl');
-      const btnApk = document.getElementById('btnApkDl');
+    async function loadVersion() {
+      renderApkQr(FALLBACK_APK_SHORT);
+      try {
+        const res = await fetch('./version.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const v = await res.json();
+        const ver = v.latestVersion ? ('v' + String(v.latestVersion).replace(/^v/i, '')) : 'v2.0.0';
+        const datePart = v.publishedDate ? (' · ' + v.publishedDate) : '';
+        document.getElementById('verBadge').textContent = '🚀 최신 버전 ' + ver + datePart;
+        document.getElementById('releaseNotes').textContent = (v.releaseNotes || '').trim() || '최신 안정 버전입니다.';
 
-      const ver = m.version || 'v2.0.0';
-      const pubDate = m.publishedAt ? new Date(m.publishedAt).toLocaleDateString('ko-KR') : '';
-      badge.textContent = '🚀 최신 버전 ' + ver + (pubDate ? ' · ' + pubDate : '');
-      notesEl.textContent = (m.notes || '').trim() || '최신 안정 버전입니다.';
+        const pcHref = v.pcShortUrl || v.installerUrl || FALLBACK_PC_SHORT;
+        const apkHref = v.apkShortUrl || v.apkUrl || FALLBACK_APK_SHORT;
+        const btnPc = document.getElementById('btnPcDl');
+        const btnApk = document.getElementById('btnApkDl');
+        btnPc.href = pcHref;
+        btnApk.href = apkHref;
 
-      if (m.pcSize) {
-        btnPc.textContent = '⬇ Windows 설치파일 다운로드 (' + fmtMB(m.pcSize) + ')';
-        const cnt = typeof m.pcDownloads === 'number' ? ' · 누적 ' + m.pcDownloads.toLocaleString('ko-KR') + '회' : '';
-        pcMeta.textContent = 'Windows 10 / 11 (64비트)' + cnt;
-      }
-      if (m.apkSize) {
-        btnApk.textContent = '⬇ Android APK 다운로드 (' + fmtMB(m.apkSize) + ')';
-        const cnt = typeof m.apkDownloads === 'number' ? ' · 누적 ' + m.apkDownloads.toLocaleString('ko-KR') + '회' : '';
-        apkMeta.textContent = 'Android 모바일 앱 (.apk)' + cnt;
+        if (v.pcSize) {
+          btnPc.textContent = '⬇ Windows 설치파일 다운로드 (' + fmtMB(v.pcSize) + ')';
+          document.getElementById('pcMeta').textContent = 'Windows 10 / 11 (64비트) · Node.js 내장 단일 설치파일 (' + fmtMB(v.pcSize) + ')';
+        }
+        if (v.apkSize) {
+          btnApk.textContent = '⬇ Android APK 다운로드 (' + fmtMB(v.apkSize) + ')';
+          document.getElementById('apkMeta').textContent = 'PC와 같은 Wi-Fi에서 M메모장 · 파일전송 자동 연동 (' + fmtMB(v.apkSize) + ')';
+        }
+        renderApkQr(apkHref);
+      } catch (_) {
+        document.getElementById('releaseNotes').textContent = 'M업무위젯 최신 안정 버전입니다.';
       }
     }
 
-    async function loadRelease() {
-      renderApkQr(SHORT_APK_URL);
-      try {
-        // 1) Try same-origin /api/release if hosted on sbt.co.kr, else fetch version.json cleanly
-        const apiUrl = location.hostname === 'sbt.co.kr' ? './api/release' : META_API_URL;
-        const res = await fetch(apiUrl);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.ok) {
-            applyMeta(data);
-            return;
-          }
-        }
-      } catch (_) {}
-
-      try {
-        const vRes = await fetch('./version.json?t=' + Date.now());
-        if (vRes.ok) {
-          const v = await vRes.json();
-          applyMeta({
-            version: 'v' + (v.latestVersion || '2.0.0'),
-            notes: v.releaseNotes || '최신 안정 버전입니다.'
-          });
-          return;
-        }
-      } catch (_) {}
-
-      document.getElementById('verBadge').textContent = '📦 M업무위젯 최신 버전';
-      document.getElementById('releaseNotes').textContent = '최신 안정 버전입니다.';
-    }
-
-    loadRelease();
+    loadVersion();
   </script>
 </body>
 </html>
