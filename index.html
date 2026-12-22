@@ -138,7 +138,7 @@
       <div class="badge" id="verBadge">🚀 최신 버전 v2.0.0</div>
       <h1>🧩 M업무위젯</h1>
       <p class="sub">
-        Windows 바탕화면 도킹 업무 위젯 · 스티커메모 · 캘린더(네이버 연동) · 화면캡처(GIF/MP4) · PDF 뷰어/편집 · 초고속 파일검색 · Wi-Fi 파일전송
+        Windows 바탕화면 도킹 업무 위젯 · 스티커메모 · 캘린더(네이버 연동) · 화면캡처(GIF/MP4) · PDF 뷰어/편집 · 초고속 파일검색
       </p>
 
       <div class="dl-grid">
@@ -155,13 +155,13 @@
         <div class="dl-card">
           <div>
             <div class="dl-title">📱 Android 모바일 앱 (.apk)</div>
-            <div class="dl-meta" id="apkMeta">PC와 같은 Wi-Fi에서 M메모장 · 파일전송 자동 연동 (5.3 MB)</div>
+            <div class="dl-meta" id="apkMeta">모바일 앱은 <b>M일기장</b>과 <b>M메모장</b>만 다운로드되어 PC와 자동 연동됩니다. (5.3 MB)</div>
           </div>
           <div class="qr-box-wrap">
             <div id="apkQrBox" class="qr-svg"><span style="color:#64748b;font-size:11px;">QR</span></div>
             <div class="qr-caption">
               <b>📷 스마트폰 QR 다운로드</b>
-              휴대폰 카메라로 QR 코드를 찍으면 Android 설치 파일(.apk)이 바로 다운로드됩니다.
+              휴대폰 카메라로 QR 코드를 찍으면 M일기장 · M메모장 연동용 Android 앱(.apk)이 바로 다운로드됩니다.
             </div>
           </div>
           <a id="btnApkDl" class="btn btn-apk" href="#">
@@ -184,7 +184,6 @@
         <div class="feat"><b>📸 화면 캡처</b>영역 · 전체화면 · GIF · 동영상(MP4) 녹화 · 단축키</div>
         <div class="feat"><b>📖 PDF 뷰어/편집</b>멀티탭 · 페이지 편집 · 서명/도장 · 형광펜 · JPG 변환</div>
         <div class="feat"><b>🔍 파일검색 · 폴더분할</b>NTFS MFT 초고속 검색 · 다중 분할 탐색기</div>
-        <div class="feat"><b>📡 Wi-Fi 파일전송</b>QR 코드로 모바일·PC 간 설치 없이 대용량 전송</div>
       </div>
     </section>
 
@@ -242,7 +241,7 @@
         }
         if (v.apkSize) {
           btnApk.textContent = '⬇ Android APK 다운로드 (' + fmtMB(v.apkSize) + ')';
-          document.getElementById('apkMeta').textContent = 'PC와 같은 Wi-Fi에서 M메모장 · 파일전송 자동 연동 (' + fmtMB(v.apkSize) + ')';
+          document.getElementById('apkMeta').innerHTML = '모바일 앱은 <b>M일기장</b>과 <b>M메모장</b>만 다운로드되어 PC와 자동 연동됩니다. (' + fmtMB(v.apkSize) + ')';
         }
       } catch (_) {
         document.getElementById('releaseNotes').textContent = 'M업무위젯 최신 안정 버전입니다.';
