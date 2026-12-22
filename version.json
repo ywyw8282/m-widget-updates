@@ -1,16 +1,16 @@
 {
-    "enabled":  true,
-    "latestVersion":  "2.0.1",
-    "minSupportedVersion":  "2.0.1",
+    "enabled":  false,
+    "latestVersion":  "2.0.2",
+    "minSupportedVersion":  "2.0.2",
     "graceDays":  3,
     "blockAfterDate":  "",
     "publishedDate":  "2026-12-22",
     "downloadUrl":  "https://ywyw8282.github.io/m-widget-updates/",
-    "installerUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.1/MWorkWidget-Setup-v2.0.1.exe",
-    "pcSize":  44669440,
-    "pcZipUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.1/MWorkWidget-Setup-v2.0.1.zip",
-    "pcZipSize":  44405366,
-    "apkUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.1/MWorkWidget-Android-v2.0.1.apk",
+    "installerUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.2/MWorkWidget-Setup-v2.0.2.exe",
+    "pcSize":  44679168,
+    "pcZipUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.2/MWorkWidget-Setup-v2.0.2.zip",
+    "pcZipSize":  44414949,
+    "apkUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.2/MWorkWidget-Android-v2.0.2.apk",
     "apkSize":  5524663,
-    "releaseNotes":  "M업무위젯 v2.0.1 배포: 원격 업데이트 정책 고도화(특정 날짜 예약 제한 · 즉시 차단 · 자동 버전 증가 지원), 다운로드 페이지 전체 주요 기능 안내 보강"
+    "releaseNotes":  "M업무위젯 v2.0.2 배포: 안드로이드 M파일전송 앱·문자/카톡 공유 수신 복원 및 갤러리 사진 선택 분리, 동산보드 저장 폴더 선택·JPG 이미지 직접 저장, PC 위젯 작업표시줄 표시 및 상단 드래그 좌/우 이동"
 }
