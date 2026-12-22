@@ -1,5 +1,5 @@
 {
-    "enabled":  false,
+    "enabled":  true,
     "latestVersion":  "2.0.1",
     "minSupportedVersion":  "2.0.1",
     "graceDays":  3,
