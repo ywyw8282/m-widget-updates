@@ -155,13 +155,13 @@
         <div class="dl-card">
           <div>
             <div class="dl-title">📱 Android 모바일 앱 (.apk)</div>
-            <div class="dl-meta" id="apkMeta">모바일 앱은 <b>M일기장</b>과 <b>M메모장</b>만 다운로드되어 PC와 자동 연동됩니다. (5.3 MB)</div>
+            <div class="dl-meta" id="apkMeta">모바일 앱은 <b>M일기장 · M메모장 · M파일전송</b>(문자·카톡 공유 바로 전송) 3종이 함께 설치되어 PC와 연동됩니다. (5.3 MB)</div>
           </div>
           <div class="qr-box-wrap">
             <div id="apkQrBox" class="qr-svg"><span style="color:#64748b;font-size:11px;">QR</span></div>
             <div class="qr-caption">
               <b>📷 스마트폰 QR 다운로드</b>
-              휴대폰 카메라로 QR 코드를 찍으면 M일기장 · M메모장 연동용 Android 앱(.apk)이 바로 다운로드됩니다.
+              휴대폰 카메라로 QR 코드를 찍으면 M일기장 · M메모장 · M파일전송 연동용 Android 앱(.apk)이 바로 다운로드됩니다.
             </div>
           </div>
           <a id="btnApkDl" class="btn btn-apk" href="#">
@@ -247,7 +247,7 @@
         }
         if (v.apkSize) {
           btnApk.textContent = '⬇ Android APK 다운로드 (' + fmtMB(v.apkSize) + ')';
-          document.getElementById('apkMeta').innerHTML = '모바일 앱은 <b>M일기장</b>과 <b>M메모장</b>만 다운로드되어 PC와 자동 연동됩니다. (' + fmtMB(v.apkSize) + ')';
+          document.getElementById('apkMeta').innerHTML = '모바일 앱은 <b>M일기장 · M메모장 · M파일전송</b>(문자·카톡 공유 바로 전송) 3종이 함께 설치되어 PC와 연동됩니다. (' + fmtMB(v.apkSize) + ')';
         }
       } catch (_) {
         document.getElementById('releaseNotes').textContent = 'M업무위젯 최신 안정 버전입니다.';
