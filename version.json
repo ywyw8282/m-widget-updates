@@ -6,10 +6,10 @@
     "publishedDate":  "2026-12-22",
     "downloadUrl":  "https://ywyw8282.github.io/m-widget-updates/",
     "installerUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.0/MWorkWidget-Setup-v2.0.0.exe",
-    "pcSize":  44656128,
+    "pcSize":  44669440,
+    "pcZipUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.0/MWorkWidget-Setup-v2.0.0.zip",
+    "pcZipSize":  44405202,
     "apkUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.0/MWorkWidget-Android-v2.0.0.apk",
     "apkSize":  5524663,
-    "releaseNotes":  "M업무위젯 v2.0.0 정식 배포: 화면캡처(GIF/MP4·상단 설정), 업데이트/제거 통합 인스톨러, PDF 뷰어 멀티탭·미니맵 방향키 이동, 네이버 캘린더 연동, 모바일 앱(M일기장·M메모장) 연동, Windows 자동시작 지원",
-    "pcZipUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.0/MWorkWidget-Setup-v2.0.0.zip",
-    "pcZipSize":  44392524
+    "releaseNotes":  "M업무위젯 v2.0.0 정식 배포: 스티커메모 설정(글꼴·커스텀 6색·URL 하이퍼링크 정밀 감지·30일 백업 다중선택 및 완료/삭제 시점 기록), 화면캡처(GIF/MP4·상단 설정), 업데이트/제거 통합 인스톨러, PDF 뷰어 멀티탭·미니맵 방향키 이동, 네이버 캘린더 연동, 일기장 하단 자동저장 고정, 모바일 앱(M일기장·M메모장) 연동, Windows 자동시작 지원"
 }
