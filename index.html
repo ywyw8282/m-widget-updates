@@ -85,20 +85,19 @@
       border-radius: 12px;
     }
     .qr-svg {
-      width: 96px;
-      height: 96px;
+      width: 112px;
+      height: 112px;
       background: #fff;
       border-radius: 8px;
-      padding: 4px;
+      padding: 5px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .qr-svg svg { width: 100%; height: 100%; display: block; }
-    .qr-caption { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
-    .qr-caption b { color: #f8fafc; display: block; margin-bottom: 2px; font-size: 12.5px; }
-    .qr-url { font-size: 11px; color: #93c5fd; word-break: break-all; margin-top: 3px; }
+    .qr-caption { font-size: 12px; color: #cbd5e1; line-height: 1.55; }
+    .qr-caption b { color: #f8fafc; display: block; margin-bottom: 3px; font-size: 12.5px; }
     .card {
       background: rgba(30, 41, 59, 0.85);
       border: 1px solid #334155;
@@ -148,7 +147,7 @@
             <div class="dl-title">💻 Windows PC 설치 / 업데이트</div>
             <div class="dl-meta" id="pcMeta">Windows 10 / 11 (64비트) · Node.js 내장 단일 설치파일 (42.6 MB)</div>
           </div>
-          <a id="btnPcDl" class="btn btn-pc" href="https://tinyurl.com/28nc5ftv">
+          <a id="btnPcDl" class="btn btn-pc" href="#">
             ⬇ Windows 설치파일 다운로드 (42.6 MB)
           </a>
         </div>
@@ -162,11 +161,10 @@
             <div id="apkQrBox" class="qr-svg"><span style="color:#64748b;font-size:11px;">QR</span></div>
             <div class="qr-caption">
               <b>📷 스마트폰 QR 다운로드</b>
-              휴대폰 카메라로 QR 코드를 찍으면 Android 설치 파일이 바로 다운로드됩니다.
-              <div class="qr-url" id="apkQrUrlText">https://tinyurl.com/2yhoxsba</div>
+              휴대폰 카메라로 QR 코드를 찍으면 Android 설치 파일(.apk)이 바로 다운로드됩니다.
             </div>
           </div>
-          <a id="btnApkDl" class="btn btn-apk" href="https://tinyurl.com/2yhoxsba">
+          <a id="btnApkDl" class="btn btn-apk" href="#">
             ⬇ Android APK 다운로드 (5.3 MB)
           </a>
         </div>
@@ -204,9 +202,6 @@
 
   <script src="./qr-lite.js"></script>
   <script>
-    const FALLBACK_PC_SHORT = 'https://tinyurl.com/28nc5ftv';
-    const FALLBACK_APK_SHORT = 'https://tinyurl.com/2yhoxsba';
-
     function fmtMB(bytes) {
       if (!bytes) return '';
       return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
@@ -214,17 +209,14 @@
 
     function renderApkQr(url) {
       const box = document.getElementById('apkQrBox');
-      const txt = document.getElementById('apkQrUrlText');
-      if (txt) txt.textContent = url;
-      if (box && window.QrLite && typeof window.QrLite.toSvg === 'function') {
+      if (box && url && window.QrLite && typeof window.QrLite.toSvg === 'function') {
         try {
-          box.innerHTML = window.QrLite.toSvg(url, { size: 88, margin: 2 });
+          box.innerHTML = window.QrLite.toSvg(url, { size: 102, margin: 2 });
         } catch (_) {}
       }
     }
 
     async function loadVersion() {
-      renderApkQr(FALLBACK_APK_SHORT);
       try {
         const res = await fetch('./version.json?t=' + Date.now());
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -234,12 +226,13 @@
         document.getElementById('verBadge').textContent = '🚀 최신 버전 ' + ver + datePart;
         document.getElementById('releaseNotes').textContent = (v.releaseNotes || '').trim() || '최신 안정 버전입니다.';
 
-        const pcHref = v.pcShortUrl || v.installerUrl || FALLBACK_PC_SHORT;
-        const apkHref = v.apkShortUrl || v.apkUrl || FALLBACK_APK_SHORT;
         const btnPc = document.getElementById('btnPcDl');
         const btnApk = document.getElementById('btnApkDl');
-        btnPc.href = pcHref;
-        btnApk.href = apkHref;
+        if (v.installerUrl) btnPc.href = v.installerUrl;
+        if (v.apkUrl) {
+          btnApk.href = v.apkUrl;
+          renderApkQr(v.apkUrl);
+        }
 
         if (v.pcSize) {
           btnPc.textContent = '⬇ Windows 설치파일 다운로드 (' + fmtMB(v.pcSize) + ')';
@@ -249,7 +242,6 @@
           btnApk.textContent = '⬇ Android APK 다운로드 (' + fmtMB(v.apkSize) + ')';
           document.getElementById('apkMeta').textContent = 'PC와 같은 Wi-Fi에서 M메모장 · 파일전송 자동 연동 (' + fmtMB(v.apkSize) + ')';
         }
-        renderApkQr(apkHref);
       } catch (_) {
         document.getElementById('releaseNotes').textContent = 'M업무위젯 최신 안정 버전입니다.';
       }
