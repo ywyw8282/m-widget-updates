@@ -144,11 +144,11 @@
       <div class="dl-grid">
         <div class="dl-card">
           <div>
-            <div class="dl-title">💻 Windows PC 설치 / 업데이트</div>
-            <div class="dl-meta" id="pcMeta">Windows 10 / 11 (64비트) · Node.js 내장 단일 설치파일 (42.6 MB)</div>
+            <div class="dl-title">💻 Windows PC 설치 / 업데이트 (.zip)</div>
+            <div class="dl-meta" id="pcMeta">Windows 10 / 11 (64비트) · 압축 해제 후 <code>M업무위젯 설치.exe</code> 실행</div>
           </div>
           <a id="btnPcDl" class="btn btn-pc" href="#">
-            ⬇ Windows 설치파일 다운로드 (42.6 MB)
+            ⬇ Windows 설치파일(.zip) 다운로드
           </a>
         </div>
 
@@ -191,8 +191,8 @@
     <section class="card">
       <h2>💡 설치 및 업데이트 안내</h2>
       <ol class="guide">
-        <li><b>신규 설치</b>: 다운로드한 <code>.exe</code> 파일을 실행해 <b>[설치]</b>를 누르면 바로 실행됩니다.</li>
-        <li><b>기존 PC 업데이트</b>: 새 설치 파일을 실행하면 기존 설치를 자동 감지해 <b>업데이트</b> 여부 확인 후, 열려 있던 위젯을 자동 종료 → 데이터 보존 업데이트 → 자동 재실행합니다.</li>
+        <li><b>신규 설치</b>: 다운로드한 <code>.zip</code> 파일의 압축을 풀고 안의 <code>M업무위젯 설치.exe</code>를 실행해 <b>[설치]</b>를 누르면 바로 실행됩니다.</li>
+        <li><b>기존 PC 업데이트</b>: 압축 해제 후 <code>M업무위젯 설치.exe</code>를 실행하면 기존 설치를 자동 감지해 <b>업데이트</b> 여부 확인 후, 열려 있던 위젯을 자동 종료 → 데이터 보존 업데이트 → 자동 재실행합니다.</li>
         <li><b>Windows SmartScreen 안내가 뜰 경우</b>: <b>[추가 정보] → [실행]</b>을 눌러 진행하시면 됩니다.</li>
       </ol>
     </section>
@@ -228,15 +228,17 @@
 
         const btnPc = document.getElementById('btnPcDl');
         const btnApk = document.getElementById('btnApkDl');
-        if (v.installerUrl) btnPc.href = v.installerUrl;
+        const pcHref = v.pcZipUrl || v.installerUrl;
+        const pcBytes = v.pcZipSize || v.pcSize;
+        if (pcHref) btnPc.href = pcHref;
         if (v.apkUrl) {
           btnApk.href = v.apkUrl;
           renderApkQr(v.apkUrl);
         }
 
-        if (v.pcSize) {
-          btnPc.textContent = '⬇ Windows 설치파일 다운로드 (' + fmtMB(v.pcSize) + ')';
-          document.getElementById('pcMeta').textContent = 'Windows 10 / 11 (64비트) · Node.js 내장 단일 설치파일 (' + fmtMB(v.pcSize) + ')';
+        if (pcBytes) {
+          btnPc.textContent = '⬇ Windows 설치파일(.zip) 다운로드 (' + fmtMB(pcBytes) + ')';
+          document.getElementById('pcMeta').textContent = 'Windows 10 / 11 (64비트) · 압축 해제 후 M업무위젯 설치.exe 실행 (' + fmtMB(pcBytes) + ')';
         }
         if (v.apkSize) {
           btnApk.textContent = '⬇ Android APK 다운로드 (' + fmtMB(v.apkSize) + ')';
