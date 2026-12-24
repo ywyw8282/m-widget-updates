@@ -1,9 +1,9 @@
 {
-    "enabled":  false,
+    "enabled":  true,
     "latestVersion":  "2.0.4",
     "minSupportedVersion":  "2.0.4",
     "graceDays":  3,
-    "blockAfterDate":  "",
+    "blockAfterDate":  "2027-12-31",
     "publishedDate":  "2026-12-24",
     "downloadUrl":  "https://ywyw8282.github.io/m-widget-updates/",
     "installerUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.4/MWorkWidget-Setup-v2.0.4.exe",
