@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M업무위젯 쉬운 사용 설명서 — 그림 보고 3초 만에 따라하기</title>
+  <meta name="description" content="50대도 쉽게 보고 따라하는 M업무위젯 전체 기능 사용 설명서. 스티커 메모, PDF 뷰어·합치기·서명, 화면 캡처·녹화, 초고속 파일검색, 폴더분할, 스마트폰 파일전송까지 한눈에!" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #dfe6f0;
+      --border-strong: #cbd5e1;
+      --text: #111827;
+      --text-sub: #334155;
+      --text-muted: #5b697c;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --accent-border: #fed7aa;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --green-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --font-base: 16px;
+    }
+
+    html {
+      font-size: var(--font-base);
+      scroll-behavior: smooth;
+    }
+    html.font-lg { font-size: 18px; }
+    html.font-xl { font-size: 20px; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ===== Top Sticky Utility Bar ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.12rem;
+      color: var(--text);
+      text-decoration: none !important;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
+    }
+    .brand small {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 2px;
+      vertical-align: middle;
+    }
+
+    .topbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .font-sizer {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .font-sizer-lbl {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0 7px;
+      user-select: none;
+    }
+    .size-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .size-btn:hover { background: #e2e8f0; }
+    .size-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-decoration: none !important;
+    }
+    .util-btn:hover {
+      background: var(--surface-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .util-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .util-btn.primary:hover {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+
+    /* ===== Main Container ===== */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* ===== Hero + Interactive Widget Map ===== */
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 65%, #fff7ed 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.22fr 0.92fr;
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.95rem;
+      line-height: 1.3;
+      letter-spacing: -0.6px;
+      color: #0f172a;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--primary);
+      background: linear-gradient(transparent 62%, #dbeafe 62%);
+      padding: 0 3px;
+    }
+    .hero-lead {
+      margin: 0 0 18px;
+      font-size: 1rem;
+      color: var(--text-sub);
+    }
+
+    /* Quick Jump Chips */
+    .quick-ask-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .q-chip {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .q-chip:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Search Input */
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 13px 44px 13px 44px;
+      border: 2px solid var(--primary-border);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: #e2e8f0;
+      color: #334155;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.show { display: inline-flex; }
+
+    /* ===== Interactive Mini Widget Visual Map ===== */
+    .widget-map-frame {
+      background: #0f172a;
+      border-radius: 20px;
+      padding: 14px;
+      color: #f8fafc;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.22);
+      border: 2px solid #334155;
+    }
+    .wm-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #93c5fd;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+    .wm-dock {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .wm-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e293b;
+      color: #fff;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .wm-header:hover { border-color: #60a5fa; transform: scale(1.01); }
+    .wm-sec {
+      background: #fff;
+      border: 1.5px solid #dbe4f0;
+      border-radius: 10px;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .wm-sec:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateX(-2px);
+    }
+    .wm-sec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .wm-sec-top span.tag {
+      font-size: 0.68rem;
+      background: #eef2ff;
+      color: #1d4ed8;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 800;
+    }
+    .wm-mini-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .wm-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .wm-pill.hot { background: #fff7ed; border-color: #fdba74; color: #c2410c; }
+    .wm-pill.blue { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+    .wm-tools-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .wm-tools-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+    .wm-tile {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-align: center;
+      padding: 4px 2px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wm-tile:hover { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
+
+    /* ===== Category Filter Tabs ===== */
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cat-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cat-tab {
+      border: 1.5px solid transparent;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cat-tab:hover {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .cat-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    }
+    .expand-all-btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .expand-all-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ===== Section Group Heading ===== */
+    .group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 26px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    .group-header h2 {
+      margin: 0;
+      font-size: 1.32rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .group-header span {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ===== Feature Cards Grid ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cards-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .f-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-margin-top: 82px;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .f-card:hover {
+      border-color: #b6c8e4;
+      box-shadow: var(--shadow-md);
+    }
+    .f-card.span-2 {
+      grid-column: 1 / -1;
+    }
+    .f-card.highlight-pulse {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.22) !important;
+    }
+
+    .f-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+    .f-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      flex-shrink: 0;
+    }
+    .f-icon.orange { background: var(--accent-soft); border-color: var(--accent-border); }
+    .f-icon.green { background: var(--green-soft); border-color: var(--green-border); }
+    .f-icon.purple { background: var(--purple-soft); border-color: #ddd6fe; }
+
+    .f-title-wrap { flex: 1; min-width: 0; }
+    .f-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .f-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+    .f-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .f-badge.blue { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .f-badge.green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+    .f-one-liner {
+      margin: 4px 0 0;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    /* 3-Step Easy Follow Box */
+    .steps-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .steps-label {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 0.2px;
+      margin-bottom: 1px;
+    }
+    .step-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-row strong { color: #0f172a; }
+
+    /* Visual Button Pill inside instructions */
+    .ui-btn {
+      display: inline-block;
+      background: #fff;
+      border: 1.5px solid #94a3b8;
+      border-bottom-width: 3px;
+      border-radius: 7px;
+      padding: 1px 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.45;
+      vertical-align: baseline;
+      white-space: nowrap;
+    }
+    .ui-btn.blue {
+      background: #eff6ff;
+      border-color: #60a5fa;
+      color: #1d4ed8;
+    }
+    .ui-btn.orange {
+      background: #fff7ed;
+      border-color: #fb923c;
+      color: #c2410c;
+    }
+    .kbd {
+      display: inline-block;
+      background: #1e293b;
+      color: #fff;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      vertical-align: baseline;
+    }
+
+    /* Expandable Details Accordion inside each card */
+    details.more-tips {
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 10px;
+      margin-top: auto;
+    }
+    details.more-tips > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      transition: background 0.15s;
+      user-select: none;
+    }
+    details.more-tips > summary::-webkit-details-marker { display: none; }
+    details.more-tips > summary:hover { background: #dbeafe; }
+    details.more-tips > summary::after {
+      content: "펼치기 ▼";
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    details.more-tips[open] > summary::after {
+      content: "접기 ▲";
+    }
+    .tips-body {
+      padding: 12px 6px 2px;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+    .tips-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .tips-list li strong { color: var(--text); }
+
+    /* Highlight Tip Callout */
+    .tip-callout {
+      margin-top: 10px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      color: #7c2d12;
+      font-weight: 600;
+    }
+    .tip-callout.green {
+      background: var(--green-soft);
+      border-left-color: var(--green);
+      color: #14532d;
+    }
+
+    /* Special Two-Column Subgrid for Big Feature Cards (PDF, Tools, Setup) */
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .sub-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .sub-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .sub-box h4 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-box p, .sub-box ul {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+    .sub-box ul { padding-left: 18px; margin-top: 6px; }
+    .sub-box li { margin-bottom: 4px; }
+
+    /* ===== Shortcuts Table ===== */
+    .shortcut-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .shortcut-table th {
+      background: #eef2ff;
+      color: #1e3a8a;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 900;
+      border-bottom: 1px solid var(--border);
+    }
+    .shortcut-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .shortcut-table tr:last-child td { border-bottom: none; }
+
+    /* ===== FAQ Accordion ===== */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    details.faq-item {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    details.faq-item > summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    details.faq-item > summary::-webkit-details-marker { display: none; }
+    details.faq-item > summary::after {
+      content: "+";
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    details.faq-item[open] > summary::after { content: "−"; }
+    .faq-ans {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--text-sub);
+    }
+
+    /* Empty search state */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 20px;
+      background: #fff;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 18px;
+      margin-top: 16px;
+    }
+    .empty-state.show { display: block; }
+
+    /* Floating Top Button */
+    .to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 90;
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s;
+    }
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .to-top:hover { background: var(--primary); }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; padding: 22px; }
+      .cards-grid, .sub-grid, .sub-grid-3 { grid-template-columns: 1fr; }
+      .f-card.span-2 { grid-column: auto; }
+    }
+    @media (max-width: 560px) {
+      .hero h1 { font-size: 1.52rem; }
+      .topbar-inner { padding: 10px 12px; }
+      .wrap { padding: 16px 12px 54px; }
+      .f-card { padding: 16px; }
+      .font-sizer-lbl { display: none; }
+    }
+
+    /* ===== Print Support ===== */
+    @media print {
+      .topbar, .cat-bar, .quick-chips, .search-box, .to-top, .wm-caption { display: none !important; }
+      body { background: #fff; }
+      .f-card, .hero, details.faq-item { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 고정 바 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-icon">🧩</span>
+        <span>M업무위젯 <small>쉬운 설명서</small></span>
+      </a>
+      <div class="topbar-tools">
+        <div class="font-sizer" role="group" aria-label="글자 크기 조절">
+          <span class="font-sizer-lbl">글자 크기</span>
+          <button type="button" class="size-btn active" data-fsize="md">보통</button>
+          <button type="button" class="size-btn" data-fsize="lg">크게</button>
+          <button type="button" class="size-btn" data-fsize="xl">아주 크게</button>
+        </div>
+        <button type="button" class="util-btn" id="btnPrint" title="설명서 인쇄 또는 PDF 저장">🖨️ 인쇄</button>
+        <a class="util-btn primary" href="https://ywyw8282.github.io/m-widget-updates/" target="_blank" rel="noopener">⬇ 다운로드 페이지</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- 히어로 + 클릭하는 위젯 화면 지도 -->
+    <section class="hero">
+      <div>
+        <div class="hero-eyebrow">👍 컴퓨터가 서툴러도 괜찮습니다 · 그림 보고 3초 따라하기</div>
+        <h1>복잡한 업무 도구,<br /><em>화면 끝 위젯 하나</em>로 끝내세요</h1>
+        <p class="hero-lead">
+          오른쪽 위젯 그림에서 <strong>궁금한 버튼</strong>을 누르거나, 아래에서 <strong>하고 싶은 작업</strong>을 골라 보세요.
+          긴 설명 없이 핵심만 딱 보고 바로 따라 할 수 있습니다.
+        </p>
+
+        <div class="quick-ask-title">⚡ 지금 제일 많이 찾는 기능 바로가기</div>
+        <div class="quick-chips">
+          <button type="button" class="q-chip" data-jump="card-pdf" data-open="1">📄 PDF 여러 개 합치기</button>
+          <button type="button" class="q-chip" data-jump="card-capture" data-open="1">📸 화면 캡처 · 동영상 녹화</button>
+          <button type="button" class="q-chip" data-jump="card-memo" data-open="1">📝 지운 메모 복구하기</button>
+          <button type="button" class="q-chip" data-jump="card-transfer" data-open="1">📱 폰 사진 PC로 옮기기</button>
+          <button type="button" class="q-chip" data-jump="card-files" data-open="1">🔍 파일 1초 만에 찾기</button>
+          <button type="button" class="q-chip" data-jump="card-extra" data-open="1">🔒 비밀 일기장 열기</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="guideSearch" type="text" placeholder="궁금한 기능을 입력해 보세요 (예: PDF, 서명, 알람, 녹화, 네이버, 환율...)" autocomplete="off" />
+          <button type="button" id="btnClearSearch" class="search-clear" title="검색어 지우기">×</button>
+        </div>
+      </div>
+
+      <!-- 실제 M업무위젯 모양의 클릭 가능한 화면 지도 -->
+      <div class="widget-map-frame" aria-label="M업무위젯 화면 지도">
+        <div class="wm-caption">
+          <span>👆 실제 위젯 화면 지도</span>
+          <span>눌러서 설명 바로 보기!</span>
+        </div>
+        <div class="wm-dock">
+          <button type="button" class="wm-header" data-jump="card-setup">
+            <span>🧩 M업무위젯</span>
+            <span>📌고정 · ⚙️설정 · ⟩접기</span>
+          </button>
+
+          <button type="button" class="wm-sec" data-jump="card-alarm">
+            <div class="wm-sec-top"><span>⏰ 알람&amp;카운트다운</span><span class="tag">+ 알람추가</span></div>
+            <div class="wm-mini-row">
+              <span class="wm-pill hot">D-3 마감일 · 14:30</span>
+              <span class="wm-pill">알림 ON</span>
+              <span class="wm-pill">끄기</span>
+            </div>
+          </button>
+
+          <button type="button" class="wm-sec" data-jump="card-launcher">
+            <div class="wm-sec-top"><span>🚀 빠른 런처</span><span class="tag">+ 편집</span></div>
+            <div class="wm-mini-row">
+              <span class="wm-pill blue">🖥️ 바탕화면</span>
+              <span class="wm-pill">엑셀</span>
+              <span class="wm-pill">한글</span>
+              <span class="wm-pill">자주 쓰는 폴더</span>
+            </div>
+          </button>
+
+          <button type="button" class="wm-sec" data-jump="card-memo">
+            <div class="wm-sec-top"><span>📝 스티커 메모</span><span class="tag">⊞줄맞춤 · 설정</span></div>
+            <div class="wm-mini-row">
+              <span class="wm-pill hot">☑ 거래처 전화번호</span>
+              <span class="wm-pill">+ 새 메모</span>
+            </div>
+          </button>
+
+          <button type="button" class="wm-sec" data-jump="card-calendar">
+            <div class="wm-sec-top"><span>📅 캘린더</span><span class="tag">일정편집</span></div>
+            <div class="wm-mini-row">
+              <span class="wm-pill">공휴일 자동표시</span>
+              <span class="wm-pill blue">네이버 연동</span>
+            </div>
+          </button>
+
+          <button type="button" class="wm-sec" data-jump="card-capture">
+            <div class="wm-sec-top"><span>📸 화면 캡처</span><span class="tag">설정 · 📁폴더</span></div>
+            <div class="wm-mini-row">
+              <span class="wm-pill">✂️ 영역</span>
+              <span class="wm-pill">🖥️ 전체</span>
+              <span class="wm-pill">🎞️ GIF</span>
+              <span class="wm-pill hot">🎬 동영상</span>
+            </div>
+          </button>
+
+          <div class="wm-sec" style="cursor: default;">
+            <div class="wm-sec-top"><span>🧩 업무 도구 (클릭해 바로 이동)</span><span class="tag">4×2 배치</span></div>
+            <div class="wm-tools-4" style="margin-bottom:4px;">
+              <div class="wm-tile" data-jump="card-files" style="cursor:pointer;">🔍 파일검색</div>
+              <div class="wm-tile" data-jump="card-split" style="cursor:pointer;">📂 폴더분할</div>
+              <div class="wm-tile" data-jump="card-transfer" style="cursor:pointer;">📡 M파일전송</div>
+              <div class="wm-tile" data-jump="card-pdf" style="cursor:pointer;">📖 PDF 뷰어</div>
+            </div>
+            <div class="wm-tools-4">
+              <div class="wm-tile" data-jump="card-extra" style="cursor:pointer;">🏗️ 사진대지</div>
+              <div class="wm-tile" data-jump="card-extra" style="cursor:pointer;">🖥️ 구글원격</div>
+              <div class="wm-tile" data-jump="card-extra" style="cursor:pointer;">💹 금융계산</div>
+              <div class="wm-tile" data-jump="card-extra" style="cursor:pointer;">⚡ PC최적화</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 카테고리 필터 바 -->
+    <nav class="cat-bar" aria-label="기능 분류">
+      <div class="cat-tabs" id="catTabs">
+        <button type="button" class="cat-tab active" data-cat="all">✨ 전체 보기</button>
+        <button type="button" class="cat-tab" data-cat="basic">🏁 시작·화면 배치</button>
+        <button type="button" class="cat-tab" data-cat="daily">📝 메모·일정·알람</button>
+        <button type="button" class="cat-tab" data-cat="work">📸 캡처·파일·폴더</button>
+        <button type="button" class="cat-tab" data-cat="pdf">📖 PDF 완전정복</button>
+        <button type="button" class="cat-tab" data-cat="mobile">📱 모바일·기타도구</button>
+      </div>
+      <button type="button" class="expand-all-btn" id="btnToggleAllTips">📂 모든 꿀팁 펼치기</button>
+    </nav>
+
+    <div id="emptySearch" class="empty-state">
+      <div style="font-size:2rem;margin-bottom:6px;">🔎</div>
+      <strong>검색 결과가 없습니다.</strong>
+      <p style="margin:6px 0 12px;color:var(--text-muted);">다른 단어(예: PDF, 메모, 캡처, 파일, 핸드폰, 환율)로 검색하거나 전체 보기를 눌러보세요.</p>
+      <button type="button" class="util-btn primary" id="btnResetFilter">✨ 전체 기능 다시 보기</button>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- 그룹 1: 시작하기 & 화면 자유 배치 -->
+    <!-- ========================================================== -->
+    <section class="guide-group" data-group="basic">
+      <div class="group-header">
+        <h2>🏁 1. 처음 설치 &amp; 위젯 화면 다루기</h2>
+        <span>30초만 익히면 평생 편합니다</span>
+      </div>
+
+      <div class="cards-grid">
+        <article class="f-card span-2" id="card-setup" data-cat="basic" data-keywords="설치 업데이트 자동실행 자동숨김 도킹 분리 상단바 패널복구 테마 색상 투명도 배포 공유 smartscreen">
+          <div class="f-head">
+            <div class="f-icon">🚀</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">설치 · 업데이트 &amp; 위젯 자유 배치</h3>
+                <span class="f-badge blue">필수 기본기</span>
+              </div>
+              <p class="f-one-liner">모니터 오른쪽 끝에 찰싹 붙어 있다가, 필요할 때만 스윽 꺼내 쓰는 내 책상 위 비서입니다.</p>
+            </div>
+          </div>
+
+          <div class="sub-grid-3">
+            <div class="sub-box">
+              <h4>1️⃣ 설치 &amp; 업데이트</h4>
+              <ul>
+                <li>다운받은 <strong>.zip 압축을 풀고</strong> <span class="ui-btn blue">M업무위젯 설치.exe</span> 실행 → <strong>[설치]</strong> 클릭 끝!</li>
+                <li>기존에 쓰던 PC에서 실행하면 <strong>내 메모·일정 자료는 그대로 유지</strong>한 채 최신 버전으로 자동 업데이트됩니다.</li>
+                <li>파란 경고창(SmartScreen)이 뜨면 <strong>[추가 정보] → [실행]</strong>을 누르세요.</li>
+              </ul>
+            </div>
+
+            <div class="sub-box">
+              <h4>2️⃣ 접기 · 넓이 조절 · 분리하기</h4>
+              <ul>
+                <li><strong>접고 펼치기</strong>: 위젯 상단 <span class="ui-btn">⟩</span> 버튼 또는 화면 오른쪽 끝 손잡이 클릭</li>
+                <li><strong>가로 넓이 조절</strong>: 위젯 안쪽 테두리를 <strong>마우스로 좌우 드래그</strong>해 시원하게 넓히기! (더블클릭 시 기본 넓이 복원)</li>
+                <li><strong>순서·분리</strong>: 각 기능의 <strong>제목 줄을 끌어</strong> 순서 변경, 위젯 바깥으로 꺼내면 바탕화면에 독립 배치!</li>
+              </ul>
+            </div>
+
+            <div class="sub-box">
+              <h4>3️⃣ 숨긴 패널 복구 &amp; 디자인</h4>
+              <ul>
+                <li>닫았거나 떼어낸 기능은 위젯 맨 아래 <span class="ui-btn">패널복구</span> 버튼을 누르면 1초 만에 제자리로 돌아옵니다.</li>
+                <li>상단 <span class="ui-btn">⚙️ 설정</span>에서 <strong>밝은/어두운 테마 · 투명도 · 강조 색 · PC 켤 때 자동 실행</strong>을 한 번에 조절합니다.</li>
+                <li>동료에게 추천하고 싶을 땐 설정 안의 <span class="ui-btn blue">📤 배포 페이지 공유</span>로 링크나 QR을 바로 보내세요!</li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="more-tips">
+            <summary>💡 위젯 화면 숨은 편의 기능 더 보기 (트레이 메뉴 · 겹친 창 밀어내기)</summary>
+            <div class="tips-body">
+              <ul class="tips-list">
+                <li><strong>자동 숨기기</strong>: 다른 작업할 때 위젯이 거슬리면 상단 자동 숨김을 켜두세요. 다른 곳을 클릭하면 오른쪽 끝으로 쏙 들어가고, 마우스를 대면 다시 나옵니다.</li>
+                <li><strong>겹친 창 자동 밀어내기</strong>: 위젯이 다른 프로그램 창에 가려지지 않도록 자연스럽게 자리를 정리해 줍니다.</li>
+                <li><strong>작업표시줄 트레이 아이콘 우클릭</strong>: 화면 오른쪽 아래 시계 옆 🧩 아이콘을 우클릭하면 <em>위젯 펼치기/접기, 열린 창 모두 내리기, 항상 위 고정, 스티커 메모 자동 줄맞춤, PDF 기본 뷰어 연결, Wi-Fi 방화벽 확인</em>까지 한 번에 실행할 수 있습니다.</li>
+                <li><strong>새 버전 자동 알림</strong>: 새 기능이 추가된 버전이 나오면 위젯 상단에 파란 안내 배너가 뜹니다. 편할 때 눌러 업데이트하시면 됩니다.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- 그룹 2: 매일 쓰는 메모 · 일정 · 알람 · 런처 -->
+    <!-- ========================================================== -->
+    <section class="guide-group" data-group="daily">
+      <div class="group-header">
+        <h2>📝 2. 매일 쓰는 메모 · 알람 · 캘린더 · 빠른 런처</h2>
+        <span>아침에 PC 켜자마자 가장 많이 쓰는 4가지</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- 알람 & 카운트다운 -->
+        <article class="f-card" id="card-alarm" data-cat="daily" data-keywords="알람 카운트다운 디데이 d-day 팝업 깜박임 6자리 날짜 시간 끄기">
+          <div class="f-head">
+            <div class="f-icon orange">⏰</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">알람 &amp; 카운트다운</h3>
+                <span class="f-badge">숫자 6자리 자동변환</span>
+              </div>
+              <p class="f-one-liner">회의·마감일·약속 시간을 팝업이나 깜박임으로 놓치지 않게 알려줍니다.</p>
+            </div>
+          </div>
+
+          <div class="steps-box">
+            <div class="steps-label">👉 3초 따라하기</div>
+            <div class="step-row"><span class="step-num">1</span><span>위젯 맨 위 <span class="ui-btn orange">+ 알람추가</span> 클릭</span></div>
+            <div class="step-row"><span class="step-num">2</span><span>날짜는 숫자 6자리(예: <strong>261225</strong> → 2026-12-25), 시간은 24시 4자리(예: <strong>1430</strong> → 14:30)만 입력!</span></div>
+            <div class="step-row"><span class="step-num">3</span><span>저장 끝! 시간이 되면 화면 알림창이 뜨거나 위젯이 깜박입니다. 확인 후 <span class="ui-btn">끄기</span> 클릭!</span></div>
+          </div>
+
+          <details class="more-tips">
+            <summary>💡 팝업 알림 · 실시간 카운트다운 활용 꿀팁</summary>
+            <div class="tips-body">
+              <ul class="tips-list">
+                <li><strong>실시간 큰 카드로 띄우기</strong>: 중요한 알람 앞 체크박스를 켜두면 위젯 맨 위에 남은 시간(또는 D-Day)이 실시간으로 째깍째깍 표시됩니다.</li>
+                <li><strong>알림 방식 고르기</strong>: 리스트 오른쪽 <span class="ui-btn">알림</span> 버튼이 색칠(켜짐)이면 <strong>화면 정중앙 최상위 팝업창</strong>이 뜨고, 회색(꺼짐)이면 <strong>위젯 안에서 강조 색으로 깜박깜박</strong> 조용히 알려줍니다.</li>
+                <li><strong>시간 없이 날짜만 입력</strong>해도 기념일·계약 만기일 같은 D-Day 카운트다운으로 쓸 수 있습니다.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- 빠른 런처 -->
+        <article class="f-card" id="card-launcher" data-cat="daily" data-keywords="빠른 런처 프로그램 폴더 드래그 엑셀 한글 바탕화면 한 번에 보기">
+          <div class="f-head">
+            <div class="f-icon">🚀</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">빠른 런처</h3>
+                <span class="f-badge blue">끌어다 놓기 등록</span>
+              </div>
+              <p class="f-one-liner">자주 여는 엑셀·한글·업무 폴더를 버튼 하나로 1초 만에 실행합니다.</p>
+            </div>
+          </div>
+
+          <div class="steps-box">
+            <div class="steps-label">👉 3초 따라하기</div>
+            <div class="step-row"><span class="step-num">1</span><span>바탕화면이나 폴더에 있는 <strong>프로그램·문서·폴더 아이콘</strong>을 마우스로 잡습니다.</span></div>
+            <div class="step-row"><span class="step-num">2</span><span>위젯의 <strong>🚀 빠른 런처</strong> 칸에 그대로 <strong>끌어다 놓기(드래그)</strong> 하면 자동 등록!</span></div>
+            <div class="step-row"><span class="step-num">3</span><span>이제 아이콘을 클릭하면 바로 열립니다. <span class="ui-btn blue">🖥️ 바탕화면</span> 버튼은 모든 창을 한 번에 내려줍니다.</span></div>
+          </div>
+
+          <details class="more-tips">
+            <summary>💡 순서 정리 · 이름 바꾸기 · 웹사이트 추가하기</summary>
+            <div class="tips-body">
+              <ul class="tips-list">
+                <li><strong>이름 수정·삭제·순서 변경</strong>: 오른쪽 위 <span class="ui-btn">+ 편집</span> 버튼을 누르면 등록된 목록의 이름을 짧게 고치거나 순서를 바꿀 수 있습니다.</li>
+                <li><strong>자주 가는 홈페이지도 등록</strong>: 업무 사이트 주소(URL)도 빠른 런처에 추가해 원클릭으로 열 수 있습니다.</li>
+                <li><strong>바탕화면 버튼 꿀팁</strong>: 창이 10개 넘게 열려 있을 때 <span class="ui-btn blue">바탕화면</span>을 한 번 누르면 모든 창이 작업표시줄로 깔끔하게 내려갑니다.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- 스티커 메모 -->
+        <article class="f-card" id="card-memo" data-cat="daily" data-keywords="스티커 메모 포스트잇 자석 줄맞춤 자동정렬 색상 이미지 붙여넣기 30일 백업 복구 복원 모바일">
+          <div class="f-head">
+            <div class="f-icon orange">📝</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">스티커 메모</h3>
+                <span class="f-badge">30일 자동 백업</span>
+              </div>
+              <p class="f-one-liner">모니터에 붙이는 종이 포스트잇 대신, 자석처럼 딱딱 줄 맞는 컴퓨터 메모장입니다.</p>
+            </div>
+          </div>
+
+          <div class="steps-box">
+            <div class="steps-label">👉 3초 따라하기</div>
+            <div class="step-row"><span class="step-num">1</span><span>위젯에서 <span class="ui-btn orange">+ 새 메모</span> 클릭 → 바탕화면에 새 스티커 메모가 뜹니다.</span></div>
+            <div class="step-row"><span class="step-num">2</span><span>글을 적거나 그림을 복사해 <span class="kbd">Ctrl</span>+<span class="kbd">V</span>로 붙여넣으면 <strong>자동 저장</strong>!</span></div>
+            <div class="step-row"><span class="step-num">3</span><span>메모가 여기저기 흩어졌을 땐 상단 <span class="ui-btn">⊞</span> 버튼 한 번이면 모니터 위쪽으로 칼각 자동 정렬!</span></div>
+          </div>
+
+          <details class="more-tips">
+            <summary>💡 실수로 지운 메모 복구 · 색상 변경 · 숨기기 방법</summary>
+            <div class="tips-body">
+              <ul class="tips-list">
+                <li><strong>실수로 지워도 100% 복구 (30일 자동 백업)</strong>: 스티커 메모 섹션의 <span class="ui-btn">설정</span> → <strong>30일 자동 백업 이력</strong>에서 삭제·수정 전 시점을 골라 버튼 한 번으로 되살립니다.</li>
+                <li><strong>자석 줄맞춤</strong>: 메모를 옮길 때 화면 끝이나 다른 메모 근처에 가면 자석처럼 딱 붙어 반듯하게 정리됩니다.</li>
+                <li><strong>메모 숨기기 / 다시 꺼내기</strong>: 위젯 목록 왼쪽의 <strong>체크박스</strong>를 끄면 내용은 보존된 채 바탕화면에서만 숨겨지고, 다시 켜면 바로 나타납니다.</li>
+                <li><strong>6색 변경 &amp; 항상 위 고정</strong>: 메모 상단 색상 점으로 중요도에 따라 색을 바꾸고, <span class="ui-btn">📌</span> 핀을 누르면 다른 창 위로 항상 떠 있습니다.</li>
+                <li><strong>이미지 크게 보기</strong>: 메모에 붙인 사진은 클릭하면 크게 보고, 우클릭으로 저장·복사할 수 있습니다.</li>
+              </ul>
+              <div class="tip-callout green">📱 스마트폰에 <strong>M메모장</strong> 앱을 설치하면 같은 Wi-Fi에서 PC 스티커 메모와 자동으로 주고받습니다!</div>
+            </div>
+          </details>
+        </article>
+
+        <!-- M캘린더 -->
+        <article class="f-card" id="card-calendar" data-cat="daily" data-keywords="캘린더 달력 일정 공휴일 네이버 캘린더 연동 할일 체크 알람 연결">
+          <div class="f-head">
+            <div class="f-icon green">📅</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">M캘린더</h3>
+                <span class="f-badge green">네이버 캘린더 연동</span>
+              </div>
+              <p class="f-one-liner">대한민국 공휴일이 표시되는 미니 달력에서 일정을 관리하고 네이버와 자동 연동합니다.</p>
+            </div>
+          </div>
+
+          <div class="steps-box">
+            <div class="steps-label">👉 3초 따라하기</div>
+            <div class="step-row"><span class="step-num">1</span><span>위젯 달력에서 <strong>원하는 날짜를 클릭</strong>해 그날 일정과 할 일을 확인합니다.</span></div>
+            <div class="step-row"><span class="step-num">2</span><span>날짜를 더블클릭하거나 <span class="ui-btn">일정편집</span>을 눌러 새 일정 제목·시간을 저장합니다.</span></div>
+            <div class="step-row"><span class="step-num">3</span><span>끝난 일정은 체크해서 완료 처리! 중요한 일정은 클릭 한 번으로 위젯 <strong>알람</strong>에 바로 연결!</span></div>
+          </div>
+
+          <details class="more-tips">
+            <summary>💡 네이버 캘린더 양방향 자동 연동 방법</summary>
+            <div class="tips-body">
+              <ul class="tips-list">
+                <li><strong>네이버 일정 자동 가져오기 &amp; 보내기</strong>: <span class="ui-btn">일정편집</span> 창(또는 위젯 설정) 안의 <strong>🟢 네이버 캘린더 양방향 연동</strong>에서 네이버 아이디와 앱 비밀번호만 한 번 입력해 두면, 휴대폰 네이버 캘린더에 적은 일정도 PC 위젯 달력에 자동으로 뜹니다.</li>
+                <li><strong>공휴일 자동 표시</strong>: 설날·추석·대체공휴일까지 빨간 날이 자동으로 표시됩니다.</li>
+                <li><strong>다가오는 일정 한눈에</strong>: 큰 캘린더 창을 열면 앞으로 14일간의 일정을 목록으로 모아볼 수 있습니다.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- 그룹 3: 화면 캡처 · 초고속 파일검색 · 폴더분할 -->
+    <!-- ========================================================== -->
+    <section class="guide-group" data-group="work">
+      <div class="group-header">
+        <h2>📸 3. 화면 캡처·녹화 · 초고속 파일검색 · 폴더분할</h2>
+        <span>업무 속도를 3배 올려주는 컴퓨터 필수 유틸 3총사</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- 화면 캡처 & 녹화 -->
+        <article class="f-card span-2" id="card-capture" data-cat="work" data-keywords="화면 캡처 영역 전체화면 gif 움짤 동영상 녹화 mp4 단축키 저장폴더 ctrl shift s">
+          <div class="f-head">
+            <div class="f-icon orange">📸</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">화면 캡처 &amp; GIF · 동영상 녹화</h3>
+                <span class="f-badge">단축키 Ctrl + Shift + S</span>
+              </div>
+              <p class="f-one-liner">사진 캡처는 기본! 화면 움직임을 움짤(GIF)이나 동영상(MP4)으로 바로 녹화해 카톡·메일로 보냅니다.</p>
+            </div>
+          </div>
+
+          <div class="sub-grid">
+            <div class="steps-box">
+              <div class="steps-label">👉 4가지 버튼, 딱 보고 누르세요</div>
+              <div class="step-row"><span class="step-num">1</span><span><span class="ui-btn">✂️ 영역 캡처</span> (또는 <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">S</span>) : 필요한 부분만 네모로 드래그 → 자동 저장 + 바로 <span class="kbd">Ctrl</span>+<span class="kbd">V</span> 붙여넣기 가능!</span></div>
+              <div class="step-row"><span class="step-num">2</span><span><span class="ui-btn">🖥️ 전체 화면</span> : 지금 보이는 모니터 화면 전체를 한 번에 찍어 저장합니다.</span></div>
+              <div class="step-row"><span class="step-num">3</span><span><span class="ui-btn">🎞️ GIF 캡처</span> / <span class="ui-btn orange">🎬 동영상 캡처</span> : 녹화할 구역을 드래그 → 녹화 시작 → 끝나면 <strong>정지</strong> 버튼 클릭!</span></div>
+            </div>
+
+            <div class="sub-box">
+              <h4>📁 찍은 파일은 어디에 저장되나요?</h4>
+              <ul>
+                <li>화면 캡처 칸 오른쪽 위의 <span class="ui-btn blue">📁 폴더</span> 버튼을 누르면 방금 찍은 사진·GIF·동영상 폴더가 바로 열립니다.</li>
+                <li><span class="ui-btn">설정</span> 버튼을 누르면 <strong>저장 폴더 위치</strong>와 <strong>캡처 단축키</strong>를 내가 편한 키로 바꿀 수 있습니다.</li>
+                <li>별도의 무거운 녹화 프로그램(반디캠 등)을 설치하지 않아도 깨끗한 <strong>MP4 동영상</strong>으로 저장됩니다.</li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="more-tips">
+            <summary>💡 카톡·보고서에 제일 빨리 붙이는 꿀팁</summary>
+            <div class="tips-body">
+              <ul class="tips-list">
+                <li><strong>파일 찾지 말고 바로 붙여넣기</strong>: 영역 캡처를 하자마자 클립보드에 자동 복사됩니다. 카카오톡·한글·워드·메일 창에 가서 <span class="kbd">Ctrl</span>+<span class="kbd">V</span>만 누르면 그림이 바로 들어갑니다.</li>
+                <li><strong>설명하기 어려운 오류 화면은 GIF로!</strong>: 말로 설명하기 힘든 화면 동작은 <span class="ui-btn">🎞️ GIF 캡처</span>로 5초만 찍어 보내면 상대방이 한 번에 이해합니다.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- 초고속 파일검색 -->
+        <article class="f-card" id="card-files" data-cat="work" data-keywords="파일검색 파일찾기 초고속 mft everything 드라이브 검색">
+          <div class="f-head">
+            <div class="f-icon">🔍</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">초고속 파일검색</h3>
+                <span class="f-badge blue">0.1초 즉시 검색</span>
+              </div>
+              <p class="f-one-liner">어디다 저장했는지 까먹은 파일, 이름 몇 글자만 치면 컴퓨터 전체에서 1초 만에 찾아냅니다.</p>
+            </div>
+          </div>
+
+          <div class="steps-box">
+            <div class="steps-label">👉 3초 따라하기</div>
+            <div class="step-row"><span class="step-num">1</span><span>위젯 업무 도구에서 <span class="ui-btn blue">🔍 파일검색</span> 클릭</span></div>
+            <div class="step-row"><span class="step-num">2</span><span>처음 한 번만 오른쪽 위 <span class="ui-btn orange">⚡ MFT 켜기</span> 클릭 (컴퓨터 전체 파일 목록을 번개처럼 읽는 고속 엔진!)</span></div>
+            <div class="step-row"><span class="step-num">3</span><span>검색창에 파일 이름(예: <strong>견적서</strong>, <strong>계약</strong>)을 입력하면 치는 즉시 결과가 주르륵 뜹니다!</span></div>
+          </div>
+
+          <details class="more-tips">
+            <summary>💡 검색 결과 바로 열기 · 폴더 위치 열기 꿀팁</summary>
+            <div class="tips-body">
+              <ul class="tips-list">
+                <li><strong>더블클릭</strong>하면 파일이 바로 열리고, <strong>마우스 우클릭 → 폴더 열기</strong>를 누르면 그 파일이 들어 있는 폴더로 바로 이동합니다.</li>
+                <li>윈도우 기본 검색처럼 몇 분씩 기다릴 필요 없이, C드라이브·D드라이브 수십만 개 파일을 순식간에 찾아줍니다.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- 폴더분할 탐색기 -->
+        <article class="f-card" id="card-split" data-cat="work" data-keywords="폴더분할 탐색기 2분할 3분할 4분할 파일 이동 복사 바탕화면 내컴퓨터">
+          <div class="f-head">
+            <div class="f-icon green">📂</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">폴더분할 탐색기</h3>
+                <span class="f-badge green">2분할 · 4분할 한 화면</span>
+              </div>
+              <p class="f-one-liner">폴더 창 여러 개를 겹쳐 놓고 헤매지 마세요! 한 화면을 2칸·4칸으로 나눠 편하게 정리합니다.</p>
+            </div>
+          </div>
+
+          <div class="steps-box">
+            <div class="steps-label">👉 3초 따라하기</div>
+            <div class="step-row"><span class="step-num">1</span><span>위젯 업무 도구에서 <span class="ui-btn">📂 폴더분할</span> 클릭</span></div>
+            <div class="step-row"><span class="step-num">2</span><span>위쪽에서 원하는 칸 수 선택 (예: <span class="ui-btn">2×1</span> 좌우 2칸, <strong>2×2</strong> 4칸 등 자유 설정)</span></div>
+            <div class="step-row"><span class="step-num">3</span><span>왼쪽 칸과 오른쪽 칸에 각각 폴더를 열고, 마우스로 파일을 <strong>끌어다 옮기거나</strong> <span class="kbd">Ctrl</span>+<span class="kbd">C</span>/<span class="kbd">V</span>!</span></div>
+          </div>
+
+          <details class="more-tips">
+            <summary>💡 빠른 이동 버튼 &amp; 탐색기 단축키 안내</summary>
+            <div class="tips-body">
+              <ul class="tips-list">
+                <li><strong>원클릭 빠른 이동</strong>: 각 칸 위에 <span class="ui-btn">바탕화면</span>, <span class="ui-btn">내컴퓨터</span> 버튼이 있어 클릭 한 번으로 이동합니다.</li>
+                <li><strong>익숙한 단축키 그대로</strong>: <span class="kbd">F2</span> 이름 바꾸기, <span class="kbd">Delete</span> 삭제, <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">N</span> 새 폴더, <span class="kbd">Backspace</span> 상위 폴더 이동을 모두 지원합니다.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- 그룹 4: PDF 완전정복 -->
+    <!-- ========================================================== -->
+    <section class="guide-group" data-group="pdf">
+      <div class="group-header">
+        <h2>📖 4. PDF 뷰어 · 우클릭 변환/합치기 · 문서 편집 · 서명</h2>
+        <span>유료 PDF 프로그램 부럽지 않은 M업무위젯 최고 인기 기능!</span>
+      </div>
+
+      <div class="cards-grid">
+        <article class="f-card span-2" id="card-pdf" data-cat="pdf" data-keywords="pdf 뷰어 합치기 변환 jpg 우클릭 압축 화면돌리기 미니맵 서명 도장 누끼 형광펜 가리기 텍스트 a4 페이지편집 새창 미저장 기본앱">
+          <div class="f-head">
+            <div class="f-icon purple">📖</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">PDF 완전정복 (우클릭 마법 + 뷰어 + 편집 + 서명)</h3>
+                <span class="f-badge">실무 최강 기능</span>
+              </div>
+              <p class="f-one-liner">PDF 보기·인쇄부터 여러 파일 합치기, JPG 그림 변환, 형광펜, 글자 지우기, 사인 도장 찍기까지 무료로 한 번에!</p>
+            </div>
+          </div>
+
+          <!-- 가장 쉬운 우클릭 2대 기능 -->
+          <div class="tip-callout">
+            ✨ <strong>프로그램을 안 열어도 됩니다!</strong> 윈도우 탐색기에서 파일 위에 <strong>마우스 오른쪽 버튼</strong>만 누르세요!
+          </div>
+
+          <div class="sub-grid">
+            <div class="sub-box" style="border-color:#bfdbfe;background:#f8fbff;">
+              <h4>🖱️ 우클릭 마법 ① : PDF → JPG 그림 변환</h4>
+              <ul>
+                <li>PDF 파일 위에서 <strong>마우스 우클릭</strong> → <span class="ui-btn blue">PDF → JPG 변환</span> 클릭!</li>
+                <li>끝! <strong>원본 PDF가 있던 바로 그 폴더</strong>에 모든 페이지가 선명한 JPG 그림 파일로 자동 저장됩니다.</li>
+              </ul>
+            </div>
+
+            <div class="sub-box" style="border-color:#fed7aa;background:#fffaf5;">
+              <h4>🖱️ 우클릭 마법 ② : 여러 문서를 하나의 PDF로 합치기</h4>
+              <ul>
+                <li>합칠 <strong>PDF 파일과 사진(JPG·PNG)</strong>을 여러 개 드래그로 선택 → <strong>마우스 우클릭</strong> → <span class="ui-btn orange">여러 문서를 하나의 PDF로 합치기</span> 클릭!</li>
+                <li>마우스로 순서를 위아래로 바꾸고, 용량 압축(<strong>초고속 / 표준 압축 / 최대 압축</strong>) 고른 뒤 합치기 누르면 끝!</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 뷰어 · 편집 · 서명 3대 기능 -->
+          <div class="sub-grid-3">
+            <div class="sub-box">
+              <h4>👀 편하게 보기 (뷰어)</h4>
+              <ul>
+                <li><strong>화면돌리기</strong>: 옆으로 누운 스캔 문서도 <span class="ui-btn">화면돌리기 ↶ ↷</span>로 편하게 보세요. <em>(화면만 돌리고 인쇄는 원본 방향 정상 출력!)</em></li>
+                <li><strong>좌측 미니맵 빨간 네모</strong>: 문서를 크게 확대해도 지금 어느 부분을 보고 있는지 왼쪽 미리보기에 빨간 네모로 표시됩니다.</li>
+                <li><strong>여러 문서 동시에</strong>: 멀티탭 지원! 탭을 밖으로 끌어내거나 <span class="ui-btn">🗗 새 창</span>을 눌러 두 문서를 나란히 비교하세요.</li>
+              </ul>
+            </div>
+
+            <div class="sub-box">
+              <h4>✏️ 문서 편집 &amp; 페이지 편집</h4>
+              <ul>
+                <li><span class="ui-btn">✏️ 문서 편집</span> 클릭 시:
+                  <strong>🖍️ 형광펜</strong>(6색·밑줄/네모/동그라미),
+                  <strong>⬜ 영역 가리기</strong>(수정테이프),
+                  <strong>🔤 텍스트 넣기</strong>(날짜·이름 적기),
+                  <strong>📋 영역 복사/붙여넣기</strong>,
+                  <strong>📐 A4 크기 통일</strong>까지 모두 지원!</li>
+                <li><span class="ui-btn">✂️ 페이지편집 전용</span>: 필요 없는 페이지 삭제·순서 변경·회전·분할</li>
+                <li><span class="ui-btn">➕ 이미지→PDF</span>: 사진 여러 장을 PDF 한 파일로 만들기</li>
+              </ul>
+            </div>
+
+            <div class="sub-box">
+              <h4>✍️ 종이 사인·도장 찍기</h4>
+              <ul>
+                <li><span class="ui-btn blue">✍️ 서명</span> 클릭!</li>
+                <li>흰 종이에 볼펜으로 사인(또는 도장)을 찍어 폰 사진으로 올리면 <strong>배경이 투명하게 자동 제거(누끼따기)</strong>됩니다.</li>
+                <li>보관함에 한 번 저장해 두면 앞으로 계약서·결재서류 열 때마다 클릭 한 번으로 도장 찍듯 올리고 <span class="ui-btn blue">💾 변경 저장</span>!</li>
+              </ul>
+            </div>
+          </div>
+
+          <details class="more-tips">
+            <summary>💡 PDF 고급 꿀팁 더 보기 (기본 앱 설정 · 미저장 보호 · 단축키)</summary>
+            <div class="tips-body">
+              <ul class="tips-list">
+                <li><strong>더블클릭하면 바로 M업무위젯 PDF로 열기</strong>: 뷰어 상단 <span class="ui-btn">📌 기본 앱</span> 버튼을 누르면 윈도우 기본 PDF 뷰어로 간편하게 연결할 수 있습니다.</li>
+                <li><strong>실수로 저장 안 하고 닫아도 안심!</strong>: 편집이나 서명을 하고 저장하지 않은 채 창을 닫으려 하면 <em>"변동사항이 발생되었습니다. 저장하시겠습니까?"</em> 안내창이 떠서 <strong>원본 저장 / 사본 저장</strong>을 선택할 수 있습니다.</li>
+                <li><strong>PDF 합치기 3단계 압축 차이</strong>:
+                  <em>① 초고속</em>(원본 화질 그대로 가장 빠름) ·
+                  <em>② 표준 압축</em>(눈으로 보기 깨끗하면서 용량 쏙 절감, 추천!) ·
+                  <em>③ 최대 압축</em>(이메일·관공서 용량 제한용 초경량).</li>
+                <li><strong>편리한 단축키</strong>: <span class="kbd">Ctrl</span>+마우스 휠(확대/축소), 확대 상태에서 <span class="kbd">Ctrl</span>+드래그(화면 이동), <span class="kbd">Ctrl</span>+<span class="kbd">P</span>(서명·편집 포함 바로 인쇄), <span class="kbd">Ctrl</span>+<span class="kbd">Z</span>(방금 작업 되돌리기).</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- 그룹 5: 모바일 연동 & 기타 업무 도구 -->
+    <!-- ========================================================== -->
+    <section class="guide-group" data-group="mobile">
+      <div class="group-header">
+        <h2>📱 5. 스마트폰 파일전송 &amp; 알짜 업무 도구 4종</h2>
+        <span>선 없이 폰과 연결하고, 현장 사진·금융 계산·원격지원·비밀 일기까지!</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- M파일전송 & 스마트폰 연동 -->
+        <article class="f-card span-2" id="card-transfer" data-cat="mobile" data-keywords="m파일전송 파일전송 핸드폰 스마트폰 폰 사진 옮기기 카톡 공유 qr 코드 wifi apk 안드로이드 모바일 앱">
+          <div class="f-head">
+            <div class="f-icon green">📡</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">M파일전송 &amp; 스마트폰 연동 (Wi-Fi 초고속 전송)</h3>
+                <span class="f-badge green">카톡 '나에게 보내기' 이제 그만!</span>
+              </div>
+              <p class="f-one-liner">같은 와이파이(Wi-Fi)에 연결된 스마트폰·PC끼리 선 없이 원본 화질 그대로 파일을 주고받습니다.</p>
+            </div>
+          </div>
+
+          <div class="sub-grid">
+            <div class="steps-box">
+              <div class="steps-label">👉 방법 ① : 앱 설치 없이 QR코드로 바로 옮기기 (아이폰·갤럭시 모두!)</div>
+              <div class="step-row"><span class="step-num">1</span><span>PC와 스마트폰을 <strong>같은 Wi-Fi</strong>에 연결합니다.</span></div>
+              <div class="step-row"><span class="step-num">2</span><span>위젯에서 <span class="ui-btn blue">📡 M파일전송</span> → <strong>📱 QR 코드</strong>를 띄웁니다.</span></div>
+              <div class="step-row"><span class="step-num">3</span><span>스마트폰 카메라로 QR을 찍어 열면, 폰 사진·파일을 PC로 보내거나 PC 파일을 폰으로 바로 내려받기 끝!</span></div>
+            </div>
+
+            <div class="steps-box">
+              <div class="steps-label">👉 방법 ② : 안드로이드 앱 설치 시 '3종 세트' 자동 연동!</div>
+              <div class="step-row"><span class="step-num">1</span><span>다운로드 페이지 QR로 <strong>M업무위젯.apk</strong>를 설치하면 <strong>M파일전송 · M메모장 · M일기장</strong> 3개 앱이 함께 생깁니다.</span></div>
+              <div class="step-row"><span class="step-num">2</span><span>갤러리·문자·카톡에서 사진/파일 선택 → <strong>[공유] → M파일전송</strong> 누르면 PC로 1초 만에 도착!</span></div>
+              <div class="step-row"><span class="step-num">3</span><span>PC에서 쓴 스티커 메모와 비밀 일기도 스마트폰 앱에서 자동으로 함께 보고 쓸 수 있습니다.</span></div>
+            </div>
+          </div>
+
+          <details class="more-tips">
+            <summary>💡 PC ↔ 다른 PC 전송 &amp; 연결 안 될 때 해결법</summary>
+            <div class="tips-body">
+              <ul class="tips-list">
+                <li><strong>같은 사무실 동료 PC끼리도 전송</strong>: 같은 공유기(네트워크)에 있는 다른 PC에서 M업무위젯을 켜두면 대용량 파일도 USB 없이 바로 보낼 수 있습니다.</li>
+                <li><strong>모바일 연결이 안 뜰 때</strong>: ① PC와 휴대폰이 <strong>같은 Wi-Fi</strong>인지 확인하시고, ② 화면 오른쪽 아래 시계 옆 🧩 트레이 아이콘 우클릭 → <strong>[Wi-Fi 방화벽 허용 지금 확인]</strong>을 한 번 눌러주세요.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- 사진대지 & 금융계산 & 구글원격 & PC최적화 & 비밀다이어리 -->
+        <article class="f-card span-2" id="card-extra" data-cat="mobile" data-keywords="사진대지 현장 사진 보드판 금융계산 주식 코인 월급 4대보험 이자 환율 구글원격 원격지원 pc최적화 윈도우11 우클릭 애니메이션 찌꺼기 시작프로그램 레지스트리 비밀 다이어리 일기장 잠금 암호">
+          <div class="f-head">
+            <div class="f-icon purple">🧰</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">알짜 업무 도구 5종 (PC최적화 · 사진대지 · 금융계산 · 구글원격 · 비밀 다이어리)</h3>
+                <span class="f-badge blue">알아두면 효자 기능</span>
+              </div>
+              <p class="f-one-liner">느린 PC 속도 개선, 현장 사진 작업, 월급·주식·환율 계산, 컴퓨터 원격 도움, 나만의 비밀 일기장까지!</p>
+            </div>
+          </div>
+
+          <div class="sub-grid">
+            <div class="sub-box" style="border-color:#bfdbfe;background:#f8fbff;">
+              <h4>⚡ PC최적화 (안전 백업 · 원클릭 속도 개선)</h4>
+              <p>어려운 윈도우 설정을 스위치 한 번으로 안전하게 최적화합니다. <em>(자동 백업 · 언제든 원복 가능!)</em></p>
+              <ul>
+                <li><strong>윈11 우클릭 → 윈10 클래식</strong> 전환 &amp; <strong>창 애니메이션·투명·메뉴 지연 제거</strong></li>
+                <li><strong>찌꺼기·임시파일 정리</strong>, <strong>시작 프로그램 ON/OFF</strong>, <strong>DNS·고성능 전원</strong>, <strong>안전 레지스트리 정리</strong></li>
+              </ul>
+            </div>
+            <div class="sub-box">
+              <h4>🏗️ 사진대지 (현장 사진 보드판 자동 합성)</h4>
+              <p>현장·공사·동산 사진에 <strong>공사명 · 위치 · 내용 · 날짜</strong> 보드판을 자동으로 깔끔하게 붙여줍니다.</p>
+              <ul>
+                <li>사진 여러 장을 한꺼번에 올려 그룹별로 일괄 수정 가능</li>
+                <li>완성된 사진은 개별 <strong>JPG</strong> 또는 한 번에 <strong>ZIP 압축파일</strong>로 저장!</li>
+              </ul>
+            </div>
+
+            <div class="sub-box">
+              <h4>💹 금융계산 (6가지 계산기 올인원)</h4>
+              <p>복잡한 인터넷 검색 없이 클릭 한 번으로 바로 계산합니다.</p>
+              <ul>
+                <li><strong>📈 주식 / 🪙 코인</strong>: 물타기 평단가·수익률·수수료 계산</li>
+                <li><strong>💼 월급·4대보험</strong>: 2026·2027년 기준 연봉/월급 실수령액 &amp; 비과세 합산</li>
+                <li><strong>🏦 월 이자</strong>(예적금) · <strong>💱 실시간 환율</strong>(달러/엔/유로 등) · <strong>📆 D-Day</strong></li>
+              </ul>
+            </div>
+
+            <div class="sub-box">
+              <h4>🖥️ 구글 원격지원 (도움 주고받기)</h4>
+              <p>컴퓨터에 문제가 생겼거나 다른 사람 PC를 봐줘야 할 때 <strong>Chrome 원격 데스크톱</strong>으로 바로 연결합니다.</p>
+              <ul>
+                <li>업무 도구에서 <span class="ui-btn">🖥️ 구글원격</span> 클릭 → 지원 코드만 불러주면 즉시 화면 공유!</li>
+              </ul>
+            </div>
+
+            <div class="sub-box" style="border-color:#ddd6fe;background:#faf8ff;">
+              <h4>🔒 비밀 다이어리 (나만의 잠금 일기장)</h4>
+              <p>평소엔 회사 PC 위젯 화면에 <strong>전혀 드러나지 않게 숨겨져</strong> 안심하고 쓰는 개인 일기장입니다.</p>
+              <ul>
+                <li><strong>여는 법</strong>: 위젯 상단 <span class="ui-btn">⚙️ 설정</span> 맨 아래 <strong>[🔒 비밀 다이어리]</strong>에서 ID·암호 입력!</li>
+                <li>사진 첨부, 과거 같은 날 일기 모아보기, 모바일 <strong>M일기장</strong> 연동 및 지문 잠금 지원</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- 필수 단축키 & 자주 묻는 질문 -->
+    <!-- ========================================================== -->
+    <section class="guide-group" data-group="all-extra">
+      <div class="group-header">
+        <h2>⚡ 6. 딱 이것만 알면 고수! 필수 단축키 &amp; 자주 묻는 질문</h2>
+        <span>막힐 때 여기만 보세요</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- 필수 단축키 -->
+        <article class="f-card" id="card-shortcuts" data-cat="basic" data-keywords="단축키 키보드 ctrl shift s 인쇄 취소 복사 붙여넣기">
+          <div class="f-head">
+            <div class="f-icon">⌨️</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">핵심 단축키 6가지</h3>
+              </div>
+              <p class="f-one-liner">전부 외울 필요 없습니다. 자주 쓰는 것 1~2개만 익혀도 훨씬 편해집니다.</p>
+            </div>
+          </div>
+
+          <table class="shortcut-table">
+            <thead>
+              <tr>
+                <th style="width:42%;">키보드 단축키</th>
+                <th>어디서? 무슨 기능?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">S</span></td>
+                <td>언제 어디서나 <strong>화면 영역 캡처</strong> 바로 실행</td>
+              </tr>
+              <tr>
+                <td><span class="kbd">Ctrl</span> + <span class="kbd">V</span></td>
+                <td>캡처한 사진 → 스티커 메모·카톡·한글에 <strong>바로 붙여넣기</strong></td>
+              </tr>
+              <tr>
+                <td><span class="kbd">Ctrl</span> + 마우스 휠</td>
+                <td>PDF 뷰어 본문 <strong>확대 / 축소</strong></td>
+              </tr>
+              <tr>
+                <td><span class="kbd">Ctrl</span> + 마우스 드래그</td>
+                <td>확대한 PDF 화면 <strong>손바닥처럼 이동</strong> (편집 땐 객체 복제)</td>
+              </tr>
+              <tr>
+                <td><span class="kbd">Ctrl</span> + <span class="kbd">P</span></td>
+                <td>PDF 뷰어에서 서명·편집 내용 포함해 <strong>바로 인쇄</strong></td>
+              </tr>
+              <tr>
+                <td><span class="kbd">Ctrl</span> + <span class="kbd">Z</span></td>
+                <td>PDF 편집 중 실수했을 때 <strong>방금 작업 되돌리기</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- 자주 묻는 질문 FAQ -->
+        <article class="f-card" id="card-faq" data-cat="basic" data-keywords="자주 묻는 질문 faq 사라졌어요 안보여요 백업 복구 데이터 날아가나요 smartscreen 경고 와이파이">
+          <div class="f-head">
+            <div class="f-icon green">❓</div>
+            <div class="f-title-wrap">
+              <div class="f-title-row">
+                <h3 class="f-title">자주 묻는 질문 (FAQ)</h3>
+              </div>
+              <p class="f-one-liner">사용하시면서 가장 많이 궁금해하시는 5가지를 모았습니다.</p>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Q. 위젯이 화면에서 사라졌어요! 어디로 갔나요?</summary>
+              <div class="faq-ans">
+                모니터 <strong>오른쪽 끝 가장자리</strong>에 얇은 손잡이로 숨어 있을 가능성이 높습니다. 오른쪽 끝에 마우스를 가져다 대거나, 화면 오른쪽 아래 시계 옆 <strong>🧩 아이콘</strong>을 클릭하면 바로 다시 펼쳐집니다.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Q. 새 버전으로 업데이트하면 내 메모·일정이 날아가나요?</summary>
+              <div class="faq-ans">
+                <strong>절대 날아가지 않습니다!</strong> <code>M업무위젯 설치.exe</code>를 실행하면 기존 데이터를 안전하게 그대로 보존한 채 프로그램 파일만 새 버전으로 깔끔하게 교체하고 자동 재실행합니다.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Q. 실수로 중요한 스티커 메모 내용을 지웠어요!</summary>
+              <div class="faq-ans">
+                걱정 마세요! 위젯의 <strong>📝 스티커 메모 → [설정]</strong>을 누르면 <strong>30일 자동 백업 이력</strong>이 나옵니다. 지우기 전 날짜·시간을 골라 클릭 한 번이면 그대로 복원됩니다.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Q. 설치할 때 "Windows의 PC 보호" 파란 창이 떠요.</summary>
+              <div class="faq-ans">
+                개인 제작 프로그램에서 나오는 일반적인 안내입니다. 파란 창 왼쪽의 <strong>[추가 정보]</strong> 글씨를 누르면 아래에 <strong>[실행]</strong> 버튼이 나타납니다. 그대로 누르시면 정상 설치됩니다.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Q. 패널 하나를 실수로 닫았는데 다시 못 찾겠어요.</summary>
+              <div class="faq-ans">
+                위젯 맨 아래에 생기는 <strong>[패널복구]</strong> 바에서 닫힌 기능 이름만 클릭하시면 바로 원래 자리에 돌아옵니다!
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <strong>🧩 M업무위젯</strong> 공식 사용 설명서 · PC 및 스마트폰 화면에 맞춰 언제든 편하게 열어보세요.
+    </footer>
+  </main>
+
+  <button type="button" id="btnToTop" class="to-top" title="맨 위로 이동">▲ 맨 위로</button>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const sizeBtns = Array.from(document.querySelectorAll('.size-btn'));
+      const catTabs = Array.from(document.querySelectorAll('.cat-tab'));
+      const groups = Array.from(document.querySelectorAll('.guide-group'));
+      const cards = Array.from(document.querySelectorAll('.f-card'));
+      const searchInput = document.getElementById('guideSearch');
+      const btnClearSearch = document.getElementById('btnClearSearch');
+      const emptySearch = document.getElementById('emptySearch');
+      const btnResetFilter = document.getElementById('btnResetFilter');
+      const btnToggleAllTips = document.getElementById('btnToggleAllTips');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnToTop = document.getElementById('btnToTop');
+
+      let activeCat = 'all';
+      let allTipsOpen = false;
+
+      // 1. 글자 크기 조절 (기억 기능 포함)
+      function applyFontSize(mode) {
+        root.classList.remove('font-lg', 'font-xl');
+        if (mode === 'lg') root.classList.add('font-lg');
+        if (mode === 'xl') root.classList.add('font-xl');
+        sizeBtns.forEach((b) => b.classList.toggle('active', b.dataset.fsize === mode));
+        try { localStorage.setItem('mwidget_guide_fsize', mode); } catch (_) {}
+      }
+      try {
+        const savedSize = localStorage.getItem('mwidget_guide_fsize');
+        if (savedSize === 'lg' || savedSize === 'xl') applyFontSize(savedSize);
+      } catch (_) {}
+      sizeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyFontSize(btn.dataset.fsize));
+      });
+
+      // 2. 카테고리 + 검색 통합 필터
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        btnClearSearch.classList.toggle('show', q.length > 0);
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cat = card.dataset.cat || 'basic';
+          const catMatch = (activeCat === 'all') || (cat === activeCat);
+          const hay = ((card.dataset.keywords || '') + ' ' + card.textContent).toLowerCase();
+          const queryMatch = !q || hay.includes(q);
+          const show = catMatch && queryMatch;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCount++;
+        });
+
+        groups.forEach((grp) => {
+          const grpCards = Array.from(grp.querySelectorAll('.f-card'));
+          const anyVisible = grpCards.some((c) => c.style.display !== 'none');
+          grp.style.display = anyVisible ? '' : 'none';
+        });
+
+        emptySearch.classList.toggle('show', visibleCount === 0);
+      }
+
+      catTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCat = tab.dataset.cat || 'all';
+          catTabs.forEach((t) => t.classList.toggle('active', t === tab));
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', () => {
+        if (searchInput.value.trim() && activeCat !== 'all') {
+          activeCat = 'all';
+          catTabs.forEach((t) => t.classList.toggle('active', t.dataset.cat === 'all'));
+        }
+        applyFilters();
+      });
+
+      btnClearSearch.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilters();
+        searchInput.focus();
+      });
+
+      btnResetFilter.addEventListener('click', () => {
+        searchInput.value = '';
+        activeCat = 'all';
+        catTabs.forEach((t) => t.classList.toggle('active', t.dataset.cat === 'all'));
+        applyFilters();
+      });
+
+      // 3. 위젯 화면 지도 / 인기 기능 칩 클릭 → 해당 카드로 부드럽게 이동 & 강조
+      function jumpToCard(cardId, openTips) {
+        const target = document.getElementById(cardId);
+        if (!target) return;
+        // 필터에 가려져 있다면 전체 보기로 자동 전환
+        if (target.style.display === 'none') {
+          searchInput.value = '';
+          activeCat = 'all';
+          catTabs.forEach((t) => t.classList.toggle('active', t.dataset.cat === 'all'));
+          applyFilters();
+        }
+        if (openTips) {
+          const det = target.querySelector('details.more-tips');
+          if (det) det.open = true;
+        }
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        cards.forEach((c) => c.classList.remove('highlight-pulse'));
+        target.classList.add('highlight-pulse');
+        setTimeout(() => target.classList.remove('highlight-pulse'), 1800);
+      }
+
+      document.querySelectorAll('[data-jump]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          jumpToCard(el.dataset.jump, el.dataset.open === '1');
+        });
+      });
+
+      // 4. 모든 꿀팁 펼치기 / 접기
+      btnToggleAllTips.addEventListener('click', () => {
+        allTipsOpen = !allTipsOpen;
+        document.querySelectorAll('details.more-tips, details.faq-item').forEach((d) => {
+          d.open = allTipsOpen;
+        });
+        btnToggleAllTips.textContent = allTipsOpen ? '📁 모든 꿀팁 접기' : '📂 모든 꿀팁 펼치기';
+      });
+
+      // 5. 인쇄 (인쇄 시 모든 접힌 상세 자동 펼침)
+      btnPrint.addEventListener('click', () => {
+        document.querySelectorAll('details').forEach((d) => { d.open = true; });
+        window.print();
+      });
+
+      // 6. 맨 위로 버튼
+      window.addEventListener('scroll', () => {
+        btnToTop.classList.toggle('show', window.scrollY > 360);
+      }, { passive: true });
+      btnToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
