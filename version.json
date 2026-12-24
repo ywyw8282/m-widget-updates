@@ -1,16 +1,16 @@
 {
-    "enabled":  true,
-    "latestVersion":  "2.0.3",
-    "minSupportedVersion":  "2.0.3",
-    "graceDays":  365,
+    "enabled":  false,
+    "latestVersion":  "2.0.4",
+    "minSupportedVersion":  "2.0.4",
+    "graceDays":  3,
     "blockAfterDate":  "",
-    "publishedDate":  "2026-12-23",
+    "publishedDate":  "2026-12-24",
     "downloadUrl":  "https://ywyw8282.github.io/m-widget-updates/",
-    "installerUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.3/MWorkWidget-Setup-v2.0.3.exe",
-    "pcSize":  44703232,
-    "pcZipUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.3/MWorkWidget-Setup-v2.0.3.zip",
-    "pcZipSize":  44438072,
-    "apkUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.3/MWorkWidget-Android-v2.0.3.apk",
+    "installerUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.4/MWorkWidget-Setup-v2.0.4.exe",
+    "pcSize":  44731392,
+    "pcZipUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.4/MWorkWidget-Setup-v2.0.4.zip",
+    "pcZipSize":  44466137,
+    "apkUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.4/MWorkWidget-Android-v2.0.4.apk",
     "apkSize":  5524663,
-    "releaseNotes":  "M업무위젯 v2.0.3 업데이트: PDF 뷰어 화면돌리기(원본 정상 출력), 탐색기 우클릭 여러 문서 PDF 합치기(순서지정·3단계 압축·네비게이션바), 알람\u0026카운트다운 전면 개편(6자리 날짜·24시·팝업/깜박임·실시간 슬림 카드), 업무도구 3×4 배치·구글원격 추가, 겹친 창 자동 밀어내기, 설정 배포 페이지 공유 및 선택 업데이트 알림 탑재"
+    "releaseNotes":  "M업무위젯 v2.0.4 업데이트: 안전 PC최적화 6종(원클릭 추천·자동 백업/원복) 및 4×2 업무도구 개편, 위젯 가로 넓이 드래그/설정 조절 및 패널 가운데 정렬, 폴더분할 탐색기 인라인 이름바꾸기, 사진대지 명칭 통일, PDF 뷰어 미저장 닫기 저장 확인·미니맵 실시간 뷰포트 사각표시·가로/회전 비율 연동·새 창 버튼, 쉬운 사용 설명서(guide.html) 탑재"
 }
