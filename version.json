@@ -1,16 +1,16 @@
 {
     "enabled":  false,
-    "latestVersion":  "2.0.6",
-    "minSupportedVersion":  "2.0.6",
+    "latestVersion":  "2.0.7",
+    "minSupportedVersion":  "2.0.7",
     "graceDays":  3,
     "blockAfterDate":  "",
-    "publishedDate":  "2026-12-28",
+    "publishedDate":  "2026-12-29",
     "downloadUrl":  "https://ywyw8282.github.io/m-widget-updates/",
-    "installerUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.6/MWorkWidget-Setup-v2.0.6.exe",
-    "pcSize":  44756992,
-    "pcZipUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.6/MWorkWidget-Setup-v2.0.6.zip",
-    "pcZipSize":  44492477,
-    "apkUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.6/MWorkWidget-Android-v2.0.6.apk",
+    "installerUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.7/MWorkWidget-Setup-v2.0.7.exe",
+    "pcSize":  44777472,
+    "pcZipUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.7/MWorkWidget-Setup-v2.0.7.zip",
+    "pcZipSize":  44512711,
+    "apkUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.7/MWorkWidget-Android-v2.0.7.apk",
     "apkSize":  5524663,
-    "releaseNotes":  "M업무위젯 v2.0.6 업데이트: 화면 캡처 3초 미니 편집창(네모·화살표·모자이크·번호·펜)·GIF 단축키·설정 영구 백업, 클립보드 기록 및 영구 상용구 탭, 설정·데이터 전체 백업/복원(PC 이사), 메모 30일 백업 검색, 우클릭 PDF→JPG 컴팩트 다크창, 일정 D-Day 자동 체크 및 안정성 개선"
+    "releaseNotes":  "M업무위젯 v2.0.7 업데이트: PC 최적화 내 폴더 정밀 정리(빈 폴더·중복/비슷한 파일·손상 파일 휴지통 안전 이동) 및 간결 3탭/균등 높이 UI 정리, 시작프로그램 백그라운드 즉시 연속 토글, 사진대지 정보 입력 항목 순서·이름·추가 커스터마이징, 빠른 런처 삭제·편집 실시간 자동 반영"
 }
