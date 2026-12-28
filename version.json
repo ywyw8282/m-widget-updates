@@ -1,16 +1,16 @@
 {
-    "enabled":  true,
-    "latestVersion":  "2.0.5",
-    "minSupportedVersion":  "2.0.5",
+    "enabled":  false,
+    "latestVersion":  "2.0.6",
+    "minSupportedVersion":  "2.0.6",
     "graceDays":  3,
-    "blockAfterDate":  "2027-12-31",
-    "publishedDate":  "2026-12-25",
+    "blockAfterDate":  "",
+    "publishedDate":  "2026-12-28",
     "downloadUrl":  "https://ywyw8282.github.io/m-widget-updates/",
-    "installerUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.5/MWorkWidget-Setup-v2.0.5.exe",
-    "pcSize":  44732928,
-    "pcZipUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.5/MWorkWidget-Setup-v2.0.5.zip",
-    "pcZipSize":  44467592,
-    "apkUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.5/MWorkWidget-Android-v2.0.5.apk",
+    "installerUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.6/MWorkWidget-Setup-v2.0.6.exe",
+    "pcSize":  44756992,
+    "pcZipUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.6/MWorkWidget-Setup-v2.0.6.zip",
+    "pcZipSize":  44492477,
+    "apkUrl":  "https://github.com/ywyw8282/m-widget-updates/releases/download/v2.0.6/MWorkWidget-Android-v2.0.6.apk",
     "apkSize":  5524663,
-    "releaseNotes":  "M업무위젯 v2.0.5 업데이트: 윈도우 11 클래식 우클릭 전환 대폭 강화(21H2~26H2 듀얼 CLSID 키 빈값 정확 검증·강제 등록·.NET 폴백·탐색기 분리 재시작 및 강제 재적용 버튼 추가)"
+    "releaseNotes":  "M업무위젯 v2.0.6 업데이트: 화면 캡처 3초 미니 편집창(네모·화살표·모자이크·번호·펜)·GIF 단축키·설정 영구 백업, 클립보드 기록 및 영구 상용구 탭, 설정·데이터 전체 백업/복원(PC 이사), 메모 30일 백업 검색, 우클릭 PDF→JPG 컴팩트 다크창, 일정 D-Day 자동 체크 및 안정성 개선"
 }
